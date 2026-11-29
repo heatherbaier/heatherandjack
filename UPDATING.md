@@ -89,6 +89,7 @@ Every heading, paragraph, schedule item, wedding party member, hotel, and FAQ-st
 
 Common jobs:
 
+- **Vendors:** under `## party.vendors`, replace each `[Business name]` and add `Link:` with their website or Instagram so the name becomes clickable.
 - **Schedule times:** under `## home.schedule`, add `Time: 4:30 pm` to an event. Until then it shows "Time to come".
 - **Turn the RSVP button on:** in each page's header, the real RSVP link is commented out next to the "RSVP coming soon" label. Swap them once the form exists. The label text itself is `## nav` → `RSVP:` in `content.md`.
 
