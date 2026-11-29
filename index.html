@@ -11,10 +11,10 @@
 <style>
 /* Banner header: the forest painting runs edge to edge behind the menu and names.
    Multiply blends the painting's paper into the site's paper color. */
-.hero { background: var(--paper) url("photos/scenery/header-forest.webp") center 58% / cover no-repeat; background-blend-mode: multiply; border-bottom: 1px solid var(--line); }
-.hero .site-header .wrap { justify-content: center; padding-block: 20px 4px; }
+.hero { background: var(--paper) url("photos/scenery/header-sunrise.webp") center bottom / cover no-repeat; background-blend-mode: multiply; border-bottom: 1px solid var(--line); }
+.hero .site-header .wrap { justify-content: center; padding-block: 40px 8px; }
 .hero .site-header .names { display: none; }
-.hero .inner { max-width: 960px; margin: 0 auto; padding: 8px max(24px, env(safe-area-inset-right, 0px)) 34px max(24px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.hero .inner { max-width: 960px; margin: 0 auto; padding: 40px max(24px, env(safe-area-inset-right, 0px)) clamp(150px, 17vw, 250px) max(24px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
 .hero h1 { font-size: clamp(38px, 4.4vw, 60px); line-height: 1.02; color: var(--ink); }
 .hero h1 .and { display: block; font-family: var(--body); font-style: italic; font-size: .5em; color: var(--copper); margin: 2px 0; }
 .hero .when { font-variant: small-caps; font-size: 19px; letter-spacing: .06em; line-height: 1.45; color: var(--ink-soft); }
@@ -76,7 +76,7 @@
 </head>
 <body>
 <section class="hero">
-  <!-- Painted-by-code ridges (off; the banner uses photos/scenery/header-forest.webp):
+  <!-- Painted-by-code ridges (off; the banner uses photos/scenery/header-sunrise.webp; header-forest.webp is the misty-forest version):
   <canvas class="watercolor" data-seed="4" data-horizon="0.6" aria-hidden="true"></canvas> -->
   <header class="site-header">
     <div class="wrap">
