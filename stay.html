@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Travel &amp; Stay · Heather &amp; Jack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+body { margin: 0; }
+.venue { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.venue .text { display: flex; flex-direction: column; gap: 18px; }
+.venue .text p { color: var(--ink-soft); }
+.venue .mapframe { aspect-ratio: 4 / 3; margin: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { display: inline-block; width: 9px; height: 9px; background: var(--ink); }
+.legend i.v { border-radius: 50%; background: var(--copper); width: 11px; height: 11px; }
+.legend i.t { border-radius: 50%; background: #6E5A46; width: 6px; height: 6px; }
+
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.table th { text-align: left; font-weight: 400; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); padding: 0 16px 12px 0; border-bottom: 1px solid var(--ink); }
+.table td { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table td.num { font-family: var(--mono); font-size: 15px; white-space: nowrap; }
+.table .code { font-family: var(--mono); font-size: 13px; color: var(--rust); letter-spacing: .08em; }
+.tablebox { overflow-x: auto; }
+
+.hotels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.hotel { background: var(--card); border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.hotel h3 { font-size: 28px; line-height: 1.15; }
+.hotel .where { font-style: italic; color: var(--wine-link); }
+.hotel dl { margin: 8px 0 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; font-size: 17px; }
+.hotel dt { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.hotel dd { margin: 0; }
+.hotel .btn { margin-top: auto; align-self: flex-start; }
+.hotel:first-of-type { border-color: var(--blue); }
+.hotel:first-of-type .btn { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.cols > div { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+.cols h3 { font-size: 26px; }
+.cols .md { color: var(--ink-soft); font-size: 18px; }
+
+.nearby { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.nearby li { padding: 20px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.nearby strong { font-family: var(--display); font-weight: 400; font-size: 24px; }
+.nearby .md { color: var(--ink-soft); font-size: 18px; }
+.nearby .dist { text-transform: uppercase;  font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .venue, .hotels, .cols, .nearby { grid-template-columns: minmax(0, 1fr); }
+  .venue { gap: 32px; }
+}
+</style>
+</head>
+<body>
+
+<section class="wash page-head">
+  <canvas class="watercolor" data-seed="17" data-horizon="0.6" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="names" href="index.html">Heather &amp; Jack</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="story.html">Our Story</a>
+        <a href="party.html">Wedding Party</a>
+        <a href="stay.html" aria-current="page">Travel &amp; Stay</a>
+        <!-- RSVP link, off until the form is ready:
+        <a class="rsvp" href="index.html#reply">RSVP</a> -->
+        <span class="rsvp soon" data-c="nav|RSVP">RSVP coming soon</span>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <span class="eyebrow" data-c="stay.intro|Eyebrow">Stanardsville, Virginia</span>
+    <h1 data-c="stay.intro|Title">Travel &amp; Stay</h1>
+    <p class="lede" data-c="stay.intro|Lede">How to get to Greene County, where to stay, and what to do while you’re here.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap venue">
+    <div class="text">
+      <span class="eyebrow" data-c="stay.venue|Eyebrow">The venue</span>
+      <h2 style="font-size: clamp(36px, 4.5vw, 48px); line-height: 1.08;" data-c="stay.venue|Heading">Lydia Mountain Pavilion</h2>
+      <p data-c="stay.venue|Address">[Street address], Stanardsville, VA [ZIP]</p>
+      <span class="coords" style="color: var(--muted);">38.3359° N &nbsp; 78.4849° W</span>
+      <div class="md" data-c-md="stay.venue"><p>The pavilion sits just north of Stanardsville, in the foothills of the Blue Ridge.</p></div>
+      <a class="btn" href="#stay" data-c="stay.venue|Button">Places to stay</a>
+    </div>
+    <figure style="margin: 0;">
+      <div class="mapframe">
+        <canvas id="areaMap" role="img" aria-label="Map of central and northern Virginia showing Lydia Mountain Pavilion near Stanardsville, nearby Charlottesville, and the Charlottesville, Richmond, Dulles and Reagan National airports."></canvas>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="v"></i>Venue</span><span><i></i>Airport</span><span><i class="t"></i>Town</span><span>- - - County line</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-c="stay.airports|Eyebrow">Flying in</span>
+      <h2 data-c="stay.airports|Heading">Airports</h2>
+      <div class="md" data-c-md="stay.airports"><p>Charlottesville is closest.</p></div>
+    </div>
+    <div class="tablebox">
+      <table class="table">
+        <thead><tr><th scope="col">Airport</th><th scope="col">Code</th><th scope="col">Straight-line</th><th scope="col">Drive</th></tr></thead>
+        <tbody data-c-each="stay.airports">
+          <template><tr><td data-i="@heading"></td><td class="code" data-i="Code"></td><td class="num" data-i="Distance"></td><td class="num" data-i="Drive"></td></tr></template>
+        </tbody>
+      </table>
+    </div>
+    <p class="map-caption" data-c="stay.airports|Note">Straight-line distances measured from the pavilion.</p>
+  </div>
+</section>
+
+<section class="section" id="stay" style="background: var(--paper-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-c="stay.hotels|Eyebrow">Where to stay</span>
+      <h2 data-c="stay.hotels|Heading">Room blocks</h2>
+      <div class="md" data-c-md="stay.hotels"><p>We’ve reserved rooms at a few places nearby.</p></div>
+    </div>
+    <div class="hotels" data-c-each="stay.hotels">
+      <template>
+        <article class="hotel">
+          <span class="eyebrow" data-i="Type"></span>
+          <h3 data-i="@heading"></h3>
+          <span class="where" data-i="Where"></span>
+          <dl data-i-if="Rate">
+            <dt data-i-if="Drive">Drive</dt><dd data-i-if="Drive" data-i="Drive"></dd>
+            <dt data-i-if="Rate">Rate</dt><dd data-i-if="Rate" data-i="Rate"></dd>
+            <dt data-i-if="Code">Code</dt><dd data-i-if="Code" data-i="Code" style="font-family: var(--mono);"></dd>
+            <dt data-i-if="Book by">Book by</dt><dd data-i-if="Book by" data-i="Book by"></dd>
+          </dl>
+          <div class="md" style="color: var(--ink-soft); font-size: 18px;" data-i-md></div>
+          <a class="btn" data-i-if="Link" data-i-href="Link" data-i="Button">Book a room</a>
+        </article>
+      </template>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-c="stay.dayof|Eyebrow">The wedding day</span>
+      <h2 data-c="stay.dayof|Heading">Getting to the pavilion</h2>
+    </div>
+    <div class="cols" data-c-each="stay.dayof">
+      <template><div><h3 data-i="@heading"></h3><div class="md" data-i-md></div></div></template>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-c="stay.nearby|Eyebrow">While you’re here</span>
+      <h2 data-c="stay.nearby|Heading">Nearby</h2>
+      <div class="md" data-c-md="stay.nearby"></div>
+    </div>
+    <ul class="nearby" data-c-each="stay.nearby">
+      <template><li><span class="dist" data-i="Area"></span><strong data-i="@heading"></strong><div class="md" data-i-md></div></li></template>
+    </ul>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="names" data-c="footer|Names">Heather &amp; Jack</span>
+    <span class="when" data-c="footer|When">October 30, 2027 · Stanardsville, Virginia</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a><a href="story.html">Our Story</a><a href="party.html">Wedding Party</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script>
+  Site.staticMap(document.getElementById('areaMap'), {
+    center: [812, 286], span: 50, highlightVA: true,
+    points: [
+      { xy: [801.95, 281.75], label: 'Shenandoah National Park', kind: 'park' },
+      { xy: [797.85, 283.68], label: 'Harrisonburg', kind: 'town', dx: -8 },
+      { xy: [805.90, 285.73], label: 'Stanardsville', kind: 'town', dy: 12 },
+      { xy: [806.40, 291.89], label: 'Charlottesville', kind: 'town', dx: -8, dy: 6 },
+      { xy: [826.66, 299.40], label: 'Richmond', kind: 'town', dx: -8 },
+      { xy: [806.36, 289.35], label: 'CHO', kind: 'airport' },
+      { xy: [828.85, 299.79], label: 'RIC', kind: 'airport' },
+      { xy: [820.03, 267.72], label: 'IAD', kind: 'airport', dx: -10 },
+      { xy: [827.63, 268.58], label: 'DCA', kind: 'airport' },
+      { xy: [804.97, 285.01], label: 'Lydia Mountain Pavilion', kind: 'venue', dx: 14, dy: -12 }
+    ]
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* Heather & Jack wedding site: shared styles.
+   Layout: watercolor Blue Ridge headers over paper; ridge blues carry the site, autumn copper is the accent.
+   One light look by choice, so there are no dark-mode overrides. */
+:root {
+  --paper: #F4F2ED;
+  --paper-2: #E8ECEC;
+  --card: #FBFAF7;
+  --ink: #1F2B36;
+  --ink-soft: #3C4955;
+  --muted: #5B6873;
+  --line: #D2D8DA;
+  --night: #1F3245;
+  --blue: #2F4A62;
+  --blue-2: #56718C;
+  --mist: #DCE4E8;
+  --copper: #A4532B;
+  --copper-lt: #E3AD80;
+  --rust: #A4532B;
+  --burgundy: #6B2430;
+  --wine-link: #2F4A62;
+  --pine: #3F5A4A;
+  --water: #CCD9E0;
+  --land: #EEEBE3;
+  --land-hi: #E2E6DA;
+  --display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
+  --body: 'EB Garamond', Garamond, Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --wrap: 1180px;
+  color-scheme: light;
+}
+html, body { background: var(--paper); color: var(--ink); }
+body { font-family: var(--body); font-size: 19px; line-height: 1.6; }
+a { color: var(--wine-link); }
+a:hover { color: var(--copper); }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); box-sizing: border-box; }
+.eyebrow { font-size: 14px; letter-spacing: .22em; text-transform: uppercase; color: var(--copper); }
+.coords { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+
+/* Header */
+.site-header { position: relative; z-index: 2; }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding-block: 24px; }
+.site-header .names { font-family: var(--display); font-size: 23px; text-decoration: none; color: var(--ink); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; }
+.site-nav a { color: var(--ink); text-decoration: none; padding-block: 10px; border-bottom: 1px solid transparent; }
+.site-nav a:hover { border-bottom-color: currentColor; color: var(--ink); }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--copper); }
+.site-nav a.rsvp { border: 1px solid var(--ink); padding: 11px 20px; }
+.site-nav a.rsvp:hover { background: var(--ink); color: var(--paper); }
+.site-nav .rsvp.soon { border: 1px solid var(--line); padding: 11px 20px; color: var(--muted); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; font-family: var(--body); font-size: 15px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.solid { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+.btn.solid:hover { background: var(--ink); border-color: var(--ink); }
+.btn.warm { background: var(--copper); border-color: var(--copper); color: #FFF; }
+.btn.warm:hover { background: var(--ink); border-color: var(--ink); }
+
+/* Watercolor header: paper sky above, painted ridges (site.js) filling the lower part */
+.wash { position: relative; overflow: hidden; background: var(--paper); }
+.wash canvas.watercolor { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wash > *:not(canvas) { position: relative; }
+
+/* Interior page heading */
+.page-head > .wrap { padding-block: 40px 250px; display: flex; flex-direction: column; gap: 14px; max-width: 900px; margin-left: auto; margin-right: auto; text-align: center; align-items: center; }
+.page-head h1 { font-size: clamp(48px, 7vw, 84px); line-height: 1; }
+.page-head p.lede { font-size: 21px; color: var(--ink-soft); max-width: 620px; }
+
+.section { padding-block: 96px; }
+.section-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(36px, 4.5vw, 50px); line-height: 1.08; }
+.section-head p { color: var(--ink-soft); max-width: 640px; }
+
+/* Photos */
+.photo { background: #D6DDDF; display: flex; align-items: flex-end; padding: 14px 16px; box-sizing: border-box; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #4A5864; max-width: 100%; }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot figcaption { margin-top: 10px; font-size: 15px; font-style: italic; color: var(--muted); }
+
+/* Map canvas frame */
+.mapframe { position: relative; background: var(--water); border: 1px solid var(--line); max-width: 100%; }
+.mapframe canvas { display: block; width: 100%; height: 100%; }
+.map-caption { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); margin-top: 10px; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); }
+.site-footer .wrap { padding-block: 64px 56px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.site-footer .names { font-family: var(--display); font-size: 34px; }
+.site-footer .when { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin-top: 10px; font-size: 16px; }
+
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  .section { padding-block: 64px; }
+  .site-nav { gap: 2px 18px; font-size: 13px; }
+  .page-head > .wrap { padding-block: 24px 170px; }
+}
+
+/* Markdown bodies from content.md */
+.md { display: flex; flex-direction: column; gap: .8em; }
+.md ul { margin: 0; padding-left: 1.2em; }
+
+/* Page basics */
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
