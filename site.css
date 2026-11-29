@@ -50,7 +50,7 @@ p { margin: 0; }
 .site-nav a[aria-current="page"] { border-bottom-color: var(--copper); }
 .site-nav a.rsvp { border: 1px solid var(--ink); padding: 11px 20px; }
 .site-nav a.rsvp:hover { background: var(--ink); color: var(--paper); }
-.site-nav .rsvp.soon { border: 1px solid var(--line); padding: 11px 20px; color: var(--muted); }
+.site-nav .rsvp.soon { padding-block: 10px; color: var(--muted); }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; font-family: var(--body); font-size: 15px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; }

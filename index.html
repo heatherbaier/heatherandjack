@@ -9,13 +9,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
 <style>
-.hero .inner { max-width: 960px; margin: 0 auto; padding: 56px max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
-.hero .eyebrow { letter-spacing: .3em; }
-/* Watercolor mountains under the names. Multiply turns the image's white paper into the page's paper color. */
-.hero .hero-art { display: block; width: 100%; max-width: 1800px; height: auto; margin: clamp(-90px, -5vw, -24px) auto 0; mix-blend-mode: multiply; pointer-events: none; }
-.hero h1 { font-size: clamp(46px, 7vw, 92px); line-height: .98; color: var(--ink); }
-.hero h1 .and { display: block; font-family: var(--body); font-style: italic; font-size: .42em; color: var(--copper); margin: 6px 0; }
-.hero .when { font-size: 24px; line-height: 1.5; color: var(--ink-soft); }
+/* Banner header: the forest painting runs edge to edge behind the menu and names.
+   Multiply blends the painting's paper into the site's paper color. */
+.hero { background: var(--paper) url("photos/scenery/header-forest.webp") center 58% / cover no-repeat; background-blend-mode: multiply; border-bottom: 1px solid var(--line); }
+.hero .site-header .wrap { justify-content: center; padding-block: 20px 4px; }
+.hero .site-header .names { display: none; }
+.hero .inner { max-width: 960px; margin: 0 auto; padding: 8px max(24px, env(safe-area-inset-right, 0px)) 34px max(24px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.hero h1 { font-size: clamp(38px, 4.4vw, 60px); line-height: 1.02; color: var(--ink); }
+.hero h1 .and { display: block; font-family: var(--body); font-style: italic; font-size: .5em; color: var(--copper); margin: 2px 0; }
+.hero .when { font-variant: small-caps; font-size: 19px; letter-spacing: .06em; line-height: 1.45; color: var(--ink-soft); }
 .hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
 
 .welcome { max-width: 760px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; }
@@ -73,8 +75,8 @@
 </style>
 </head>
 <body>
-<section class="wash hero">
-  <!-- Painted-by-code ridges, swapped for the watercolor image below:
+<section class="hero">
+  <!-- Painted-by-code ridges (off; the banner uses photos/scenery/header-forest.webp):
   <canvas class="watercolor" data-seed="4" data-horizon="0.6" aria-hidden="true"></canvas> -->
   <header class="site-header">
     <div class="wrap">
@@ -99,7 +101,7 @@
       <a class="btn" href="story.html" data-c="home.hero|Story button">Our story</a>
     </div> -->
   </div>
-  <img class="hero-art" src="photos/scenery/header-mountains.webp" alt="" width="2000" height="672">
+  <!-- Mountain-peaks version: <img class="hero-art" src="photos/scenery/header-mountains.webp" alt=""> -->
 </section>
 
 <section class="section">
