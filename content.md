@@ -150,6 +150,36 @@ Name: [Name]
 [Dog’s name], our dog
 
 
+## party.vendors
+Eyebrow: With thanks
+Heading: Our Vendors
+
+<!--
+One "###" per vendor; the heading is the business name.
+  Role: what they did (shown above the name)
+  Link: their website or Instagram page, e.g. https://instagram.com/theirhandle (optional;
+        makes the name clickable)
+  …and an optional line underneath, e.g. a thank-you note.
+-->
+
+[A line of thanks to everyone who helped make the weekend happen.]
+
+### [Business name]
+Role: Wedding Planner
+
+### [Business name]
+Role: Photographer
+
+### [Business name]
+Role: Welcome Party Catering
+
+### [Business name]
+Role: Reception Catering
+
+### [Business name]
+Role: Ceremony & Cocktail Hour Music
+
+
 # ───────────── TRAVEL & STAY ─────────────
 
 ## stay.intro
