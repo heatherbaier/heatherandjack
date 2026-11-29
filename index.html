@@ -9,8 +9,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
 <style>
-.hero .inner { max-width: 960px; margin: 0 auto; padding: 56px max(24px, env(safe-area-inset-right, 0px)) clamp(300px, 34vw, 460px) max(24px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
+.hero .inner { max-width: 960px; margin: 0 auto; padding: 56px max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
 .hero .eyebrow { letter-spacing: .3em; }
+/* Watercolor mountains under the names. Multiply turns the image's white paper into the page's paper color. */
+.hero .hero-art { display: block; width: 100%; max-width: 1800px; height: auto; margin: clamp(-90px, -5vw, -24px) auto 0; mix-blend-mode: multiply; pointer-events: none; }
 .hero h1 { font-size: clamp(46px, 7vw, 92px); line-height: .98; color: var(--ink); }
 .hero h1 .and { display: block; font-family: var(--body); font-style: italic; font-size: .42em; color: var(--copper); margin: 6px 0; }
 .hero .when { font-size: 24px; line-height: 1.5; color: var(--ink-soft); }
@@ -72,7 +74,8 @@
 </head>
 <body>
 <section class="wash hero">
-  <canvas class="watercolor" data-seed="4" data-horizon="0.6" aria-hidden="true"></canvas>
+  <!-- Painted-by-code ridges, swapped for the watercolor image below:
+  <canvas class="watercolor" data-seed="4" data-horizon="0.6" aria-hidden="true"></canvas> -->
   <header class="site-header">
     <div class="wrap">
       <a class="names" href="index.html">Heather &amp; Jack</a>
@@ -96,6 +99,7 @@
       <a class="btn" href="story.html" data-c="home.hero|Story button">Our story</a>
     </div> -->
   </div>
+  <img class="hero-art" src="photos/scenery/header-mountains.webp" alt="" width="2000" height="672">
 </section>
 
 <section class="section">
