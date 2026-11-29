@@ -108,12 +108,14 @@
   </div>
 </section>
 
-<section aria-label="Photos">
+<!-- Engagement photos: drop eng1, eng2, eng3 (.jpg, .png, .jpeg or .webp) into photos/engagement/.
+     A missing photo's slot is hidden, and the whole row hides until at least one exists. -->
+<section aria-label="Photos" data-photo-group>
   <div class="wrap">
     <div class="photos">
-      <div class="photo">Engagement photo</div>
-      <div class="photo">Engagement photo</div>
-      <div class="photo">Engagement photo</div>
+      <div class="photo" data-photo-base="photos/engagement/eng1" data-photo-alt="Heather and Jack, engagement photo"></div>
+      <div class="photo" data-photo-base="photos/engagement/eng2" data-photo-alt="Heather and Jack, engagement photo"></div>
+      <div class="photo" data-photo-base="photos/engagement/eng3" data-photo-alt="Heather and Jack, engagement photo"></div>
     </div>
   </div>
 </section>
@@ -132,7 +134,7 @@
 </section>
 
 <figure class="vista" style="margin: 0;">
-  <img src="ridge-mist.jpg" alt="Forested Blue Ridge ridgelines under low clouds, seen from a granite outcrop." loading="lazy">
+  <img src="photos/scenery/ridge-mist.jpg" alt="Forested Blue Ridge ridgelines under low clouds, seen from a granite outcrop." loading="lazy">
   <figcaption data-c="home.vista|Caption">The Blue Ridge, photographed by us</figcaption>
 </figure>
 
