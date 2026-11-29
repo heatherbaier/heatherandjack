@@ -9,12 +9,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
 <style>
-/* Banner header: the forest painting runs edge to edge behind the menu and names.
-   Multiply blends the painting's paper into the site's paper color. */
-.hero { background: var(--paper) url("photos/scenery/header-sunrise.webp") center bottom / cover no-repeat; background-blend-mode: multiply; border-bottom: 1px solid var(--line); }
+/* Banner header: the sunrise painting is pinned to the bottom of the banner at full width;
+   the space above is filled with the painting's own paper color so the sky simply continues.
+   The bottom edge fades into the page instead of ending in a line. */
+.hero { position: relative; background: #FAF6EF url("photos/scenery/header-sunrise.webp") center bottom / max(100%, 1300px) auto no-repeat; }
+.hero + .section { padding-top: 16px; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(to bottom, rgba(244, 242, 237, 0), var(--paper)); pointer-events: none; }
 .hero .site-header .wrap { justify-content: center; padding-block: 40px 8px; }
 .hero .site-header .names { display: none; }
-.hero .inner { max-width: 960px; margin: 0 auto; padding: 40px max(24px, env(safe-area-inset-right, 0px)) clamp(150px, 17vw, 250px) max(24px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.hero .inner { max-width: 960px; margin: 0 auto; padding: 56px max(24px, env(safe-area-inset-right, 0px)) clamp(220px, 17vw, 310px) max(24px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
 .hero h1 { font-size: clamp(38px, 4.4vw, 60px); line-height: 1.02; color: var(--ink); }
 .hero h1 .and { display: block; font-family: var(--body); font-style: italic; font-size: .5em; color: var(--copper); margin: 2px 0; }
 .hero .when { font-variant: small-caps; font-size: 19px; letter-spacing: .06em; line-height: 1.45; color: var(--ink-soft); }
