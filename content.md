@@ -11,8 +11,9 @@ Every page on the site reads its words from this file.
 - "### Something" starts a repeated item, like one person in the wedding
   party or one hotel. Add or delete items freely; the page shows however many
   there are.
-- Photo: fields take a file name of a photo uploaded with the site
-  (for example "Photo: jane.jpg"). Leave them out to show a placeholder.
+- Photo: fields take the path of a photo in the photos/ folder
+  (for example "Photo: photos/party/jane.jpg"). Leave them out to show a placeholder.
+  See UPDATING.md for where each kind of photo goes.
 - Anything in [square brackets] is a placeholder still waiting for real text.
 - Lines starting with a single "#" are just section dividers for you.
 -->
@@ -78,8 +79,8 @@ Event: Reception
 Place: Lydia Mountain Pavilion
 
 # ───────────── OUR STORY (MAP) ─────────────
-# One block per stop. Locations and zoom come from the map spreadsheet;
-# only the words live here.
+# The map's stops (places, dates, descriptions, photos, story text) live in map.csv.
+# Only the opening card is here.
 
 ## story.us
 Kicker: Our Story
@@ -87,73 +88,6 @@ Title: How we got here
 Meta: 1998 to 2027 · Virginia, Illinois, Arizona, and back
 
 Scroll to follow along, from where we were born to the place we’ll be married.
-
-## story.midland
-Kicker: January 1998
-Title: Heather
-Meta: Born in Midland, Virginia
-Photo caption: [Baby or childhood photo]
-
-[A sentence or two about growing up here.]
-
-## story.arlhts
-Kicker: May 1998
-Title: Jack
-Meta: Born in Arlington Heights, Illinois
-Photo caption: [Baby or childhood photo]
-
-[A sentence or two about growing up here.]
-
-## story.wm
-Kicker: Fall 2021
-Title: William & Mary
-Meta: Williamsburg, Virginia
-Photo caption: [Caption]
-
-We both started graduate school at William & Mary. [What you were each studying.]
-
-## story.met
-Kicker: Fall 2022
-Title: Where we met
-Meta: McGlothlin-Street Hall · Journal club
-Photo caption: [Caption]
-
-We met at journal club. [The rest in your own words: what the paper was, and who talked to whom first.]
-
-## story.met-photo
-Label: Fall 2022 · Williamsburg
-Caption: [Caption for this photo]
-
-## story.bowl
-Kicker: Fall 2022
-Title: Our first date
-Meta: Bowlero Williamsburg
-Photo caption: [Caption]
-
-[A few sentences about the first date.]
-
-## story.home
-Kicker: Fall 2024
-Title: Moving in together
-Meta: Williamsburg, Virginia
-Photo caption: [Caption]
-
-[A few sentences about your first place together.]
-
-## story.tempe
-Kicker: Fall 2025
-Title: Out west
-Meta: Tempe, Arizona
-Photo caption: [Caption]
-
-We moved to Tempe for Heather’s job. [What life in the desert has been like.]
-
-## story.wed
-Kicker: October 30, 2027
-Title: Lydia Mountain Pavilion
-Meta: Stanardsville, Virginia
-
-[Why you chose this place.] We can’t wait to celebrate with you here.
 
 
 # ───────────── WEDDING PARTY ─────────────

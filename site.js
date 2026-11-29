@@ -263,7 +263,7 @@
     frag.querySelectorAll('[data-i-photo]').forEach((el) => {
       const v = it.fields[el.dataset.iPhoto];
       if (!v) return;
-      const img = new Image(); img.src = safeUrl(v); img.alt = it.heading; img.loading = 'lazy';
+      const img = new Image(); img.src = photoUrl(v); img.alt = it.heading; img.loading = 'lazy';
       img.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover';
       el.textContent = ''; el.style.padding = '0'; el.appendChild(img);
     });
@@ -297,9 +297,67 @@
     return contentPromise;
   }
 
+  // ---------- Photos ----------
+  // Accepts a path in this repo ("photos/story/midland.jpg") or a GitHub link to a file in it
+  // (github.com/<user>/<repo>/blob/<branch>/<path>), which is turned into a direct image link.
+  function photoUrl(v) {
+    v = (v || '').trim();
+    if (!v) return '';
+    const m = v.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/(.+)$/i);
+    if (m) return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/${m[4].replace(/\?.*$/, '')}`;
+    if (/^https?:\/\//i.test(v)) return v;
+    return encodeURI(v.replace(/^\.?\//, ''));
+  }
+
+  // <div data-photo-base="photos/engagement/eng1"> tries eng1.jpg, .jpeg, .png, .webp (any case);
+  // if none exist the slot hides, and a [data-photo-group] whose slots all hide goes too.
+  const EXTS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+  function loadPhotoSlots() {
+    document.querySelectorAll('[data-photo-base]').forEach((slot) => {
+      const base = slot.dataset.photoBase;
+      let i = 0;
+      const img = new Image();
+      img.alt = slot.dataset.photoAlt || '';
+      img.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover';
+      img.onload = () => { slot.textContent = ''; slot.style.padding = '0'; slot.appendChild(img); };
+      img.onerror = () => {
+        if (++i < EXTS.length) { img.src = encodeURI(`${base}.${EXTS[i]}`); return; }
+        slot.hidden = true;
+        const group = slot.closest('[data-photo-group]');
+        if (group && [...group.querySelectorAll('[data-photo-base]')].every((s) => s.hidden)) group.hidden = true;
+      };
+      img.src = encodeURI(`${base}.${EXTS[0]}`);
+    });
+  }
+
+  // ---------- CSV ----------
+  // Spreadsheet-style CSV: quoted fields may hold commas, line breaks and "" for a quote mark.
+  // Returns one object per row, keyed by the header names.
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], f = '', q = false;
+    text = text.replace(/^﻿/, '');
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+        else f += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(f); f = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        row.push(f); f = ''; rows.push(row); row = [];
+      } else f += ch;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    const head = (rows.shift() || []).map((h) => h.trim());
+    return rows.filter((r) => r.some((c) => c.trim())).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
+  }
+
   function init() {
     content().then((c) => { applyContent(c); document.documentElement.classList.add('content-ready'); })
       .catch(() => { document.documentElement.classList.add('content-failed'); });
+    loadPhotoSlots();
     document.querySelectorAll('canvas.watercolor').forEach((c) => {
       let lastW = 0, timer = 0;
       const go = () => { const b = c.getBoundingClientRect(), key = Math.round(b.width) + 'x' + Math.round(b.height); if (key !== lastW) { lastW = key; paintWatercolor(c); } };
@@ -307,6 +365,6 @@
       new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(go, 150); }).observe(c);
     });
   }
-  window.Site = { staticMap, content, applyContent };
+  window.Site = { staticMap, content, applyContent, parseCSV, photoUrl, markdown };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
