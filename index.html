@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heather &amp; Jack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.hero .inner { max-width: 960px; margin: 0 auto; padding: 56px max(24px, env(safe-area-inset-right, 0px)) clamp(300px, 34vw, 460px) max(24px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
+.hero .eyebrow { letter-spacing: .3em; }
+.hero h1 { font-size: clamp(46px, 7vw, 92px); line-height: .98; color: var(--ink); }
+.hero h1 .and { display: block; font-family: var(--body); font-style: italic; font-size: .42em; color: var(--copper); margin: 6px 0; }
+.hero .when { font-size: 24px; line-height: 1.5; color: var(--ink-soft); }
+.hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
+
+.welcome { max-width: 760px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.welcome h2 { font-size: clamp(34px, 4.4vw, 46px); line-height: 1.15; }
+.welcome p { font-size: 21px; color: var(--ink-soft); }
+.welcome .sig { font-style: italic; color: var(--copper); }
+
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.photos .photo { aspect-ratio: 4 / 5; }
+.photos .photo:nth-child(2) { background: #CBD5D8; }
+
+.details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 96px; }
+.details .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.details .cell { padding: 48px 20px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+.details .cell + .cell { border-left: 1px solid var(--line); }
+.details .big { font-family: var(--display); font-size: 30px; line-height: 1.15; }
+.details .small { color: var(--muted); font-size: 18px; }
+
+.story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.story .text { display: flex; flex-direction: column; gap: 20px; }
+.story .text p { color: var(--ink-soft); }
+.story .mapframe { aspect-ratio: 16 / 10; }
+.story .btn { align-self: flex-start; }
+
+.vista { position: relative; }
+.vista img { display: block; width: 100%; height: clamp(320px, 48vw, 640px); object-fit: cover; }
+.vista figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px max(24px, env(safe-area-inset-left, 0px)); background: linear-gradient(to top, rgba(20,32,44,.55), rgba(20,32,44,0)); color: #F4F2ED; font-style: italic; font-size: 17px; }
+
+.weekend { background: var(--night); color: var(--paper); }
+.weekend .wrap { padding-block: 96px; display: flex; flex-direction: column; gap: 48px; }
+.weekend h2 { font-size: clamp(36px, 4.5vw, 50px); text-align: center; }
+.weekend .eyebrow { color: var(--copper-lt); text-align: center; }
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); row-gap: 32px; }
+.day .tba { font-style: italic; opacity: .8; }
+.day { padding: 8px 28px; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.day + .day { border-left: 1px solid rgba(244,242,237,.22); }
+.day .d { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: var(--copper-lt); }
+.day .e { font-family: var(--display); font-size: 28px; }
+.day .w { color: #D5DEE5; font-size: 18px; }
+
+.travel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.travel ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.travel li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.travel li span:last-child { font-family: var(--mono); font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (max-width: 820px) {
+  .story, .travel { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .details .wrap, .days { grid-template-columns: minmax(0, 1fr); }
+  .details .cell + .cell, .day + .day { border-left: 0; border-top: 1px solid var(--line); }
+  .day + .day { border-top-color: rgba(244,242,237,.22); padding-top: 28px; }
+  .day { padding-bottom: 20px; }
+  .photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .photos .photo:nth-child(3) { display: none; }
+}
+</style>
+</head>
+<body>
+<section class="wash hero">
+  <canvas class="watercolor" data-seed="4" data-horizon="0.6" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="names" href="index.html">Heather &amp; Jack</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="story.html">Our Story</a>
+        <a href="party.html">Wedding Party</a>
+        <a href="stay.html">Travel &amp; Stay</a>
+        <!-- RSVP link, off until the form is ready:
+        <a class="rsvp" href="#reply">RSVP</a> -->
+        <span class="rsvp soon" data-c="nav|RSVP">RSVP coming soon</span>
+      </nav>
+    </div>
+  </header>
+  <div class="inner">
+    <h1><span data-c="home.hero|Name 1">Heather Baier</span><span class="and" data-c="home.hero|Joiner">and</span><span data-c="home.hero|Name 2">Jack Gabriel</span></h1>
+    <p class="when"><span data-c="home.hero|Date">Saturday, October 30, 2027</span><br><span data-c="home.hero|Venue">Lydia Mountain Pavilion · Stanardsville, Virginia</span></p>
+    <!-- Hero buttons, off for now:
+    <div class="actions">
+      <a class="btn solid" href="#reply" data-c="home.hero|RSVP button">RSVP by [date]</a>
+      <a class="btn" href="story.html" data-c="home.hero|Story button">Our story</a>
+    </div> -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="welcome">
+      <h2 data-c="home.welcome|Heading">We’re getting married in the Blue Ridge this fall, and we’d love for you to be there.</h2>
+      <div class="md" data-c-md="home.welcome"><p>[A few sentences in your own voice: why this place, what the weekend will feel like, and that you can’t wait to see everyone. This is the paragraph guests actually read, so it should sound like the two of you.]</p></div>
+      <span class="sig" data-c="home.welcome|Signature">Heather &amp; Jack</span>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Photos">
+  <div class="wrap">
+    <div class="photos">
+      <div class="photo">Engagement photo</div>
+      <div class="photo">Engagement photo</div>
+      <div class="photo">Engagement photo</div>
+    </div>
+  </div>
+</section>
+
+<section class="details" id="reply">
+  <div class="wrap" data-c-each="home.details">
+    <template>
+      <div class="cell">
+        <span class="eyebrow" data-i="@heading"></span>
+        <span class="big" data-i="Big"></span>
+        <span class="small" data-i-if="Link"><a data-i-href="Link" data-i="Small"></a></span>
+        <span class="small" data-i-unless="Link" data-i="Small"></span>
+      </div>
+    </template>
+  </div>
+</section>
+
+<figure class="vista" style="margin: 0;">
+  <img src="ridge-mist.jpg" alt="Forested Blue Ridge ridgelines under low clouds, seen from a granite outcrop." loading="lazy">
+  <figcaption data-c="home.vista|Caption">The Blue Ridge, photographed by us</figcaption>
+</figure>
+
+<section class="weekend">
+  <div class="wrap">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <span class="eyebrow" data-c="home.schedule|Eyebrow">The Weekend</span>
+      <h2 data-c="home.schedule|Heading">Schedule</h2>
+    </div>
+    <div class="days" data-c-each="home.schedule">
+      <template>
+        <div class="day">
+          <span class="d" data-i="@heading"></span>
+          <span class="e" data-i="Event"></span>
+          <span class="w" data-i-if="Time" data-i="Time"></span>
+          <span class="w tba" data-i-unless="Time">Time to come</span>
+          <span class="w" data-i-if="Place" data-i="Place"></span>
+          <div class="w md" data-i-md></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="names" data-c="footer|Names">Heather &amp; Jack</span>
+    <span class="when" data-c="footer|When">October 30, 2027 · Stanardsville, Virginia</span>
+    <nav aria-label="Footer">
+      <a href="story.html">Our Story</a><a href="party.html">Wedding Party</a><a href="stay.html">Travel &amp; Stay</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+
+
+</body>
+</html>

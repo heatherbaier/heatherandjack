@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Story · Heather &amp; Jack</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Layout: a fixed full-bleed map; story cards scroll over its left side (sidecar). One light, autumn look by choice. */
+:root {
+  --paper: #F4F2ED;
+  --water: #CCD9E0;
+  --land: #EEEBE3;
+  --land-hi: #E2E6DA;
+  --ink: #1F2B36;
+  --muted: #5B6873;
+  --rust: #2F4A62;
+  --burgundy: #A4532B;
+  --gold: #C9A15A;
+  --pine: #46553F;
+  --display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
+  --body: 'EB Garamond', Garamond, Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+html, body { background: var(--water); color: var(--ink); }
+body { font-family: var(--body); font-size: 19px; line-height: 1.6; }
+
+#map { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#dim { position: fixed; inset: 0; background: var(--ink); opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+body.immersive #dim { opacity: .55; }
+
+/* The shared site header, fixed over the map. */
+.site-header.fixed { position: fixed; inset: 0 0 auto; z-index: 6; padding-top: env(safe-area-inset-top, 0px); background: rgba(244,242,237,.94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.site-header.fixed .wrap { padding-block: 16px; }
+.readout { position: fixed; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 100px); right: max(24px, env(safe-area-inset-right, 0px)); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; pointer-events: none; }
+body.immersive .readout { color: var(--paper); }
+
+.scale { position: fixed; z-index: 4; right: max(24px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); pointer-events: none; }
+.scale i { display: block; height: 5px; border: 1.5px solid var(--muted); border-top: 0; }
+
+.progress { position: fixed; z-index: 5; right: max(10px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; }
+.progress button { all: unset; cursor: pointer; width: 36px; height: 36px; display: grid; place-items: center; }
+.progress button span { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--muted); transition: all .3s; }
+.progress button[aria-current="step"] span { width: 11px; height: 11px; background: var(--burgundy); border-color: var(--burgundy); }
+.progress button:focus-visible { outline: 2px solid var(--burgundy); outline-offset: -4px; border-radius: 50%; }
+body.immersive .progress button span { border-color: var(--paper); }
+
+main { position: relative; z-index: 3; }
+/* Each step is tall; its card slides up, pins at the vertical center while the map settles, then moves on. */
+.step { min-height: 190vh; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); pointer-events: none; }
+.step.first { min-height: 150vh; }
+.card {
+  position: sticky; top: 50%; transform: translateY(-50%);
+  pointer-events: auto; width: min(440px, 100%); box-sizing: border-box;
+  background: var(--paper); padding: 34px 34px 30px; margin-left: clamp(0px, 3vw, 48px);
+  box-shadow: 0 1px 2px rgba(31,43,54,.10), 0 14px 44px rgba(31,43,54,.14);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.kicker { font-size: 14px; letter-spacing: .22em; text-transform: uppercase; color: var(--rust); }
+.card h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4vw, 44px); line-height: 1.08; text-wrap: balance; }
+.meta { font-style: italic; color: var(--burgundy); font-size: 18px; }
+.card p { margin: 0; color: #3C4955; }
+.card .md { gap: .6em; }
+.ph { margin-top: 10px; aspect-ratio: 4 / 3; background: #CBD5D8; display: flex; align-items: flex-end; justify-content: space-between; padding: 12px 14px; box-sizing: border-box; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #3C4955; max-width: 100%; }
+.ph em { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.hint { margin-top: 6px; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.cta a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); }
+.cta a.solid { background: var(--burgundy); border-color: var(--burgundy); color: var(--paper); }
+.cta a:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.cta a:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; }
+
+.step.immersive-step { min-height: 160vh; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+#stage {
+  position: fixed; z-index: 2; left: 40vw; top: 11vh; width: 54vw; height: 78vh;
+  background: #B7C6CE; box-shadow: 0 24px 70px rgba(0,0,0,.35);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  opacity: 0; transform: translate(-28vw, 18vh) scale(.42); transform-origin: left center;
+  transition: transform 1.1s cubic-bezier(.65,0,.35,1), opacity .5s ease; pointer-events: none;
+}
+body.immersive #stage { opacity: 1; transform: none; }
+#stage figcaption { display: flex; justify-content: space-between; gap: 16px; padding: 18px 22px; background: rgba(244,242,237,.92); font-size: 18px; }
+#stage figcaption span:first-child { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--rust); }
+#stage .label { position: absolute; inset: 0 0 auto; padding: 20px 22px; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: #3C4955; }
+
+footer { position: relative; z-index: 3; background: var(--paper); padding-block: 72px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+footer .names { font-family: var(--display); font-size: 34px; }
+footer .when { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+footer a { color: var(--burgundy); }
+
+@media (max-width: 760px) {
+  .card { margin-left: 0; padding: 24px 22px 22px; top: auto; bottom: 5vh; transform: none; margin-top: 55vh; }
+  .ph { display: none; }
+  #stage { left: 4vw; width: 92vw; top: 14vh; height: 52vh; transform: translateY(30vh) scale(.6); transform-origin: center bottom; }
+  .progress { display: none; }
+  .readout { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage, #dim, .progress button span { transition: none; }
+}
+body { margin: 0; }
+</style>
+</head>
+<body>
+
+<canvas id="map" aria-hidden="true"></canvas>
+<div id="dim"></div>
+
+<header class="site-header fixed">
+  <div class="wrap">
+    <a class="names" href="index.html">Heather &amp; Jack</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="story.html" aria-current="page">Our Story</a>
+      <a href="party.html">Wedding Party</a>
+      <a href="stay.html">Travel &amp; Stay</a>
+      <!-- RSVP link, off until the form is ready:
+      <a class="rsvp" href="index.html#reply">RSVP</a> -->
+      <span class="rsvp soon" data-c="nav|RSVP">RSVP coming soon</span>
+    </nav>
+  </div>
+</header>
+<div class="readout" id="readout" aria-hidden="true">—</div>
+
+<div class="scale" aria-hidden="true"><span id="scaleLabel">—</span><i id="scaleBar" style="width:80px"></i></div>
+
+<nav class="progress" id="progress" aria-label="Story chapters"></nav>
+
+<figure id="stage" aria-hidden="true">
+  <span class="label">Engagement photo</span>
+  <figcaption><span data-c="story.met-photo|Label">Fall 2022 · Williamsburg</span><span id="stageCap" data-c="story.met-photo|Caption">[Caption for this photo]</span></figcaption>
+</figure>
+
+<main id="top">
+  <section class="step first" data-view="us" data-c-card="story.us" data-pin="-1" aria-label="Introduction">
+    <div class="card">
+      <span class="kicker">Our Story</span>
+      <h2>How we got here</h2>
+      <span class="meta">1998 to 2027 · Virginia, Illinois, Arizona, and back</span>
+      <div class="body md"><p>Scroll to follow along, from where we were born to the place we’ll be married.</p></div>
+      <span class="hint">Scroll ↓</span>
+    </div>
+  </section>
+
+  <section class="step" data-view="midland" data-c-card="story.midland" data-pin="0" aria-label="Where Heather was born">
+    <div class="card">
+      <span class="kicker">January 1998</span>
+      <h2>Heather</h2>
+      <span class="meta">Born in Midland, Virginia</span>
+      <div class="body md"><p>[A sentence or two about growing up here.]</p></div>
+      <div class="ph"><span>Photo</span><em>[Baby or childhood photo]</em></div>
+    </div>
+  </section>
+
+  <section class="step" data-view="arlhts" data-c-card="story.arlhts" data-pin="1" aria-label="Where Jack was born">
+    <div class="card">
+      <span class="kicker">May 1998</span>
+      <h2>Jack</h2>
+      <span class="meta">Born in Arlington Heights, Illinois</span>
+      <div class="body md"><p>[A sentence or two about growing up here.]</p></div>
+      <div class="ph"><span>Photo</span><em>[Baby or childhood photo]</em></div>
+    </div>
+  </section>
+
+  <section class="step" data-view="wm" data-c-card="story.wm" data-pin="2" aria-label="Graduate school">
+    <div class="card">
+      <span class="kicker">Fall 2021</span>
+      <h2>William &amp; Mary</h2>
+      <span class="meta">Williamsburg, Virginia</span>
+      <div class="body md"><p>We both started graduate school at William &amp; Mary. [What you were each studying.]</p></div>
+      <div class="ph"><span>Photo</span><em>[Caption]</em></div>
+    </div>
+  </section>
+
+  <section class="step" data-view="met" data-c-card="story.met" data-pin="3" aria-label="Where we met">
+    <div class="card">
+      <span class="kicker">Fall 2022</span>
+      <h2>Where we met</h2>
+      <span class="meta">McGlothlin-Street Hall · Journal club</span>
+      <div class="body md"><p>We met at journal club. [The rest in your own words: what the paper was, and who talked to whom first.]</p></div>
+      <div class="ph"><span>Photo</span><em>[Caption]</em></div>
+    </div>
+  </section>
+
+  <section class="step immersive-step" data-view="met-photo" data-c-card="story.met-photo" data-pin="3" data-immersive="1" aria-label="Photo">
+    <span class="sr">Engagement photo from Williamsburg.</span>
+  </section>
+
+  <section class="step" data-view="bowl" data-c-card="story.bowl" data-pin="4" aria-label="Our first date">
+    <div class="card">
+      <span class="kicker">Fall 2022</span>
+      <h2>Our first date</h2>
+      <span class="meta">Bowlero Williamsburg</span>
+      <div class="body md"><p>[A few sentences about the first date.]</p></div>
+      <div class="ph"><span>Photo</span><em>[Caption]</em></div>
+    </div>
+  </section>
+
+  <section class="step" data-view="home" data-c-card="story.home" data-pin="5" aria-label="Moving in together">
+    <div class="card">
+      <span class="kicker">Fall 2024</span>
+      <h2>Moving in together</h2>
+      <span class="meta">Williamsburg, Virginia</span>
+      <div class="body md"><p>[A few sentences about your first place together.]</p></div>
+      <div class="ph"><span>Photo</span><em>[Caption]</em></div>
+    </div>
+  </section>
+
+  <section class="step" data-view="tempe" data-c-card="story.tempe" data-pin="6" aria-label="Moving to Tempe">
+    <div class="card">
+      <span class="kicker">Fall 2025</span>
+      <h2>Out west</h2>
+      <span class="meta">Tempe, Arizona</span>
+      <div class="body md"><p>We moved to Tempe for Heather’s job. [What life in the desert has been like.]</p></div>
+      <div class="ph"><span>Photo</span><em>[Caption]</em></div>
+    </div>
+  </section>
+
+  <section class="step" data-view="wed" data-c-card="story.wed" data-pin="7" aria-label="The wedding">
+    <div class="card">
+      <span class="kicker">October 30, 2027</span>
+      <h2>Lydia Mountain Pavilion</h2>
+      <span class="meta">Stanardsville, Virginia</span>
+      <div class="body md"><p>[Why you chose this place.] We can’t wait to celebrate with you here.</p></div>
+      <img src="ridge-boulders.jpg" alt="Granite boulders above forested Blue Ridge valleys under low clouds." style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:10px;">
+      <div class="cta"><!-- <a class="solid" href="index.html#reply">RSVP</a> --><a href="stay.html">Travel &amp; stay</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="names" data-c="footer|Names">Heather &amp; Jack</span>
+  <span class="when" data-c="footer|When">October 30, 2027 · Stanardsville, Virginia</span>
+  <span style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px;"><a href="#top">Back to the beginning</a><a href="index.html">Home</a><a href="party.html">Wedding Party</a><a href="stay.html">Travel &amp; Stay</a></span>
+</footer>
+
+<script src="site.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+(() => {
+  const proj = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
+  const P = (lon, lat) => proj([lon, lat]);
+  const KM_PER_UNIT = 6371 / 1300;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Story stops from the "Map" sheet. zoom: 'general' = regional view, 'exact' = close-up.
+  const PINS = [
+    { id: 'midland', ll: [-77.72088127082199, 38.59680646423682], label: 'Midland, Virginia', zoom: 'general' },
+    { id: 'arlhts',  ll: [-87.98349309031099, 42.08577985068457], label: 'Arlington Heights, Illinois', zoom: 'general' },
+    { id: 'wm',      ll: [-76.71101888041957, 37.27081004929007], label: 'William & Mary', zoom: 'general' },
+    { id: 'met',     ll: [-76.71184632213057, 37.27017761715387], label: 'McGlothlin-Street Hall', zoom: 'exact' },
+    { id: 'bowl',    ll: [-76.73609627074067, 37.314592650351386], label: 'Bowlero Williamsburg', zoom: 'exact' },
+    { id: 'home',    ll: [-76.68095035656107, 37.26130739796469], label: 'Our first home', zoom: 'exact', private: true },
+    { id: 'tempe',   ll: [-111.93443294212483, 33.41833540037633], label: 'Tempe, Arizona', zoom: 'general' },
+    { id: 'wed',     ll: [-78.48485026061812, 38.335859947293194], label: 'Lydia Mountain Pavilion', zoom: 'exact' }
+  ].map(p => ({ ...p, xy: P(...p.ll) }));
+  const PIN = Object.fromEntries(PINS.map((p, i) => [p.id, i]));
+
+  // Zoom in screen px per map unit (1 unit ≈ 4.9 km) at a 1440px-wide window.
+  // Close-ups go street-level only when the OpenStreetMap layers are in the data file.
+  const ZOOM = { general: 40, exact: 700 };
+  const VIEWS = { 'us': { xy: [487.5, 305], fit: true } };
+  PINS.forEach(p => { VIEWS[p.id] = { xy: p.xy, k: ZOOM[p.zoom], exact: p.zoom === 'exact' }; });
+  VIEWS['met-photo'] = { xy: PINS[PIN.met].xy, k: 300, exact: true };
+  VIEWS['wed'].k = 260;
+  function useStreetZoom() {
+    Object.values(VIEWS).forEach(v => { if (v.exact) v.k = 2200; });
+    VIEWS['met-photo'].k = 1100;
+    VIEWS['wed'].k = 1500;
+  }
+
+  // Reference labels; each shows only inside its zoom range.
+  const LABELS = [
+    { t: 'VIRGINIA', ll: [-78.9, 37.5], k: [3, 40], kind: 'state' },
+    { t: 'ARIZONA', ll: [-111.7, 34.5], k: [2.5, 30], kind: 'state' },
+    { t: 'ILLINOIS', ll: [-89.2, 40.0], k: [3, 30], kind: 'state' },
+    { t: 'WILLIAMSBURG', ll: [-76.70, 37.255], k: [30, 2000], kind: 'town' },
+    { t: 'STANARDSVILLE', ll: [-78.4406, 38.2975], k: [60, 2000], kind: 'town' },
+    { t: 'James River', ll: [-76.88, 37.17], k: [30, 2000], kind: 'water' },
+    { t: 'Chesapeake Bay', ll: [-76.15, 37.45], k: [6, 2000], kind: 'water' },
+    { t: 'Lake Michigan', ll: [-87.3, 42.2], k: [6, 200], kind: 'water' },
+    { t: 'Richmond', ll: [-77.436, 37.5407], k: [7, 200], kind: 'city' },
+    { t: 'Charlottesville', ll: [-78.4767, 38.0293], k: [7, 200], kind: 'city' },
+    { t: 'Warrenton', ll: [-77.7953, 38.7135], k: [20, 400], kind: 'city' },
+    { t: 'Washington, D.C.', ll: [-77.0369, 38.9072], k: [5, 200], kind: 'city' },
+    { t: 'Chicago', ll: [-87.6298, 41.8781], k: [6, 200], kind: 'city' },
+    { t: 'Shenandoah National Park', ll: [-78.62, 38.56], k: [9, 90], kind: 'park' },
+    { t: 'Phoenix', ll: [-112.074, 33.4484], k: [3, 200], kind: 'city' }
+  ].map(l => ({ ...l, xy: P(...l.ll) }));
+
+  // Route: two starting lines that meet at William & Mary, then one line onward.
+  // `at` is the stop whose step draws the segment.
+  const LINKS = [['midland', 'wm'], ['arlhts', 'wm'], ['wm', 'met'], ['met', 'bowl'], ['bowl', 'home'], ['home', 'tempe'], ['tempe', 'wed']];
+  const SEGS = [];
+  for (const [from, to] of LINKS) {
+    const a = PINS[PIN[from]].xy, b = PINS[PIN[to]].xy;
+    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    const bend = len > 20 ? 0.22 : 0.3;
+    const c = [(a[0] + b[0]) / 2 + dy * bend * (dx > 0 ? -1 : 1), (a[1] + b[1]) / 2 - Math.abs(dx) * bend];
+    const pts = [];
+    for (let s = 0; s <= 80; s++) {
+      const t = s / 80, u = 1 - t;
+      pts.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]);
+    }
+    SEGS.push({ pts, at: PIN[to] });
+  }
+
+  const canvas = document.getElementById('map');
+  const ctx = canvas.getContext('2d');
+  const readout = document.getElementById('readout');
+  const scaleLabel = document.getElementById('scaleLabel');
+  const scaleBar = document.getElementById('scaleBar');
+  let vw = innerWidth, vh = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  let paths = null;
+  let view = null;          // [ux, uy, w]: map point at the focus, and map units across the window
+  let progress = 0;         // route drawn, in stops (0 = first stop only)
+  let activePin = -1;
+  let anim = 0;
+
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const C = {};
+  const mobile = () => vw < 760;
+  const focus = () => mobile() ? [vw / 2, vh * 0.3] : [(520 + vw) / 2, vh / 2];
+
+  function targetFor(name) {
+    const v = VIEWS[name];
+    let k;
+    if (v.fit) {
+      k = mobile() ? Math.min((vw - 24) / 975, (vh * 0.5) / 610) : Math.min((vw - 600) / 975, (vh - 140) / 610);
+      k = Math.max(k, 0.3);
+    } else {
+      k = v.k * Math.min(vw, vh * 1.6) / 1440;
+    }
+    return [v.xy[0], v.xy[1], vw / k];
+  }
+
+  function resize() {
+    vw = innerWidth; vh = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
+    if (currentStep >= 0) view = targetFor(steps[currentStep].dataset.view);
+    draw();
+  }
+
+  const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const rangeAlpha = (k, [lo, hi]) => smooth(lo * 0.8, lo * 1.15, k) * (1 - smooth(hi * 0.85, hi * 1.2, k));
+
+  function draw() {
+    if (!view) return;
+    const [ux, uy, w] = view;
+    const k = vw / w;
+    const [fx, fy] = focus();
+    const ox = fx - ux * k, oy = fy - uy * k;
+    const S = (xy) => [ox + xy[0] * k, oy + xy[1] * k];
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = C.water; ctx.fillRect(0, 0, vw, vh);
+    if (!paths) return;
+
+    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.fillStyle = C.land; ctx.fill(paths.nation);
+    ctx.fillStyle = C.landHi; ctx.fill(paths.va);
+    const ca = smooth(5, 14, k);
+    if (ca > 0) {
+      ctx.globalAlpha = ca; ctx.strokeStyle = '#B9C4C6'; ctx.lineWidth = 0.8 / k;
+      ctx.setLineDash([4 / k, 3 / k]); ctx.stroke(paths.counties); ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+    }
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.4 / k; ctx.stroke(paths.states);
+    ctx.globalAlpha = 1 - smooth(150, 400, k);
+    ctx.strokeStyle = '#9FB2BC'; ctx.lineWidth = 0.9 / k; ctx.stroke(paths.nation);
+    ctx.globalAlpha = 1;
+
+    // OpenStreetMap close-up layers, faded in as the map zooms past regional scale.
+    const da = paths.detail ? smooth(120, 320, k) : 0;
+    if (da > 0) {
+      const D = paths.detail, px = (n) => n / k;
+      ctx.globalAlpha = da;
+      ctx.fillStyle = '#DCE3D6'; ctx.fill(D.green);
+      ctx.fillStyle = '#D5DECF'; ctx.fill(D.park);
+      ctx.fillStyle = C.water; ctx.fill(D.water);
+      ctx.strokeStyle = C.water; ctx.lineWidth = px(5); ctx.stroke(D.river);
+      ctx.lineWidth = px(1.6); ctx.stroke(D.waterway);
+      ctx.strokeStyle = '#B9A07E'; ctx.lineWidth = px(1); ctx.stroke(D.coast);
+      ctx.fillStyle = '#D9DCD8'; ctx.fill(D.building);
+      ctx.strokeStyle = '#BCC3C4'; ctx.lineWidth = px(0.6); ctx.stroke(D.building);
+      ctx.strokeStyle = '#9AA7AE'; ctx.lineWidth = px(0.9); ctx.setLineDash([px(3), px(3)]); ctx.stroke(D.path); ctx.setLineDash([]);
+      ctx.strokeStyle = '#BFC8CB'; ctx.lineWidth = px(6.5); ctx.stroke(D.major);
+      ctx.lineWidth = px(4.6); ctx.stroke(D.mid);
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = px(2.2); ctx.stroke(D.minor);
+      ctx.lineWidth = px(3.2); ctx.stroke(D.mid);
+      ctx.strokeStyle = '#FBF8F1'; ctx.lineWidth = px(5); ctx.stroke(D.major);
+      ctx.fillStyle = C.burgundy; ctx.fill(D.highlight);
+      ctx.globalAlpha = 1;
+    }
+
+    // Route, drawn up to `progress`.
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.strokeStyle = C.burgundy; ctx.lineWidth = 2; ctx.setLineDash([7, 6]); ctx.globalAlpha = 0.85;
+    ctx.beginPath();
+    for (const seg of SEGS) {
+      const f = Math.min(1, Math.max(0, progress - (seg.at - 1)));
+      if (f <= 0) continue;
+      const pts = seg.pts, n = Math.max(1, Math.round(f * (pts.length - 1)));
+      for (let j = 0; j <= n; j++) {
+        const [x, y] = S(pts[j]);
+        j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+    }
+    ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+
+    // Road names and peaks from OpenStreetMap, only when zoomed in close.
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const ra = paths && paths.roads ? smooth(500, 900, k) : 0;
+    if (ra > 0) {
+      ctx.globalAlpha = ra; ctx.font = `14px ${C.body}`; ctx.lineJoin = 'round';
+      for (const r of paths.roads) {
+        const [x, y] = S(r.xy);
+        if (x < -100 || x > vw + 100 || y < -40 || y > vh + 40) continue;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(r.a);
+        ctx.strokeStyle = 'rgba(244,242,237,0.9)'; ctx.lineWidth = 4; ctx.strokeText(r.t, 0, 0);
+        ctx.fillStyle = '#5B6873'; ctx.fillText(r.t, 0, 0);
+        ctx.restore();
+      }
+    }
+    const pa = paths && paths.peaks ? smooth(150, 300, k) : 0;
+    if (pa > 0) {
+      ctx.globalAlpha = pa; ctx.font = `italic 15px ${C.body}`;
+      for (const p of paths.peaks) {
+        const [x, y] = S(p.xy);
+        if (x < -100 || x > vw + 100 || y < -40 || y > vh + 40) continue;
+        ctx.fillStyle = C.pine; ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x + 5, y + 4); ctx.lineTo(x - 5, y + 4); ctx.closePath(); ctx.fill();
+        ctx.fillText(p.t, x, y + 16);
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // Reference labels.
+    for (const l of LABELS) {
+      const a = rangeAlpha(k, l.k);
+      if (a <= 0.01) continue;
+      const [x, y] = S(l.xy);
+      if (x < -200 || x > vw + 200 || y < -50 || y > vh + 50) continue;
+      ctx.globalAlpha = a;
+      if (l.kind === 'state') { ctx.font = `500 13px ${C.body}`; ctx.fillStyle = '#6F7F8C'; spaced(l.t, x, y, 4); }
+      else if (l.kind === 'town') { ctx.font = `500 14px ${C.body}`; ctx.fillStyle = '#4E5E6B'; spaced(l.t, x, y, 3.5); }
+      else if (l.kind === 'water') { ctx.font = `italic 19px ${C.body}`; ctx.fillStyle = '#4F6F86'; ctx.fillText(l.t, x, y); }
+      else if (l.kind === 'park') { ctx.font = `italic 16px ${C.body}`; ctx.fillStyle = C.pine; ctx.fillText(l.t, x, y); }
+      else {
+        ctx.fillStyle = '#5B6873'; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = `16px ${C.body}`; ctx.textAlign = 'left'; ctx.fillText(l.t, x + 7, y); ctx.textAlign = 'center';
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // Pins.
+    PINS.forEach((p, i) => {
+      const [x, y] = S(p.xy);
+      const isActive = i === activePin, past = i < activePin;
+      const wed = p.id === 'wed';
+      if (isActive) {
+        ctx.fillStyle = 'rgba(164,83,43,0.16)'; ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
+      }
+      const r = isActive ? 8 : 5;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = (isActive || past || wed) ? (wed ? C.burgundy : C.rust) : C.paper;
+      ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = (isActive || past) ? C.paper : C.rust; ctx.stroke();
+      if (isActive) {
+        ctx.font = `italic 18px ${C.body}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        const tw = ctx.measureText(p.label).width;
+        const bx = x + 18, by = y - 15;
+        ctx.fillStyle = C.ink; ctx.fillRect(bx, by, tw + 20, 30);
+        ctx.fillStyle = C.paper; ctx.fillText(p.label, bx + 10, y);
+      }
+    });
+
+    // Live readout and scale bar.
+    const c = proj.invert([ux, uy]);
+    if (PINS[activePin] && PINS[activePin].private) readout.textContent = 'WILLIAMSBURG, VIRGINIA';
+    else if (c) readout.textContent = `${Math.abs(c[1]).toFixed(4)}° ${c[1] >= 0 ? 'N' : 'S'}   ${Math.abs(c[0]).toFixed(4)}° ${c[0] <= 0 ? 'W' : 'E'}`;
+    const miPerPx = KM_PER_UNIT / k * 0.621371;
+    const target = miPerPx * 110;
+    const pow = Math.pow(10, Math.floor(Math.log10(target)));
+    const nice = [1, 2, 5, 10].map(m => m * pow).filter(v => v <= target).pop() || pow;
+    scaleBar.style.width = Math.round(nice / miPerPx) + 'px';
+    scaleLabel.textContent = (nice >= 1 ? nice.toLocaleString() : nice) + ' mi';
+  }
+
+  function spaced(text, x, y, sp) {
+    const chars = [...text];
+    const widths = chars.map(ch => ctx.measureText(ch).width);
+    const total = widths.reduce((a, b) => a + b, 0) + sp * (chars.length - 1);
+    let cx = x - total / 2;
+    ctx.textAlign = 'left';
+    chars.forEach((ch, i) => { ctx.fillText(ch, cx, y); cx += widths[i] + sp; });
+    ctx.textAlign = 'center';
+  }
+
+  function flyTo(name, pin) {
+    const to = targetFor(name);
+    const from = view || to;
+    const p0 = progress, p1 = Math.max(0, pin);
+    cancelAnimationFrame(anim);
+    const interp = d3.interpolateZoom(from, to);
+    const dur = reduce ? 0 : Math.max(1000, Math.min(2600, interp.duration * 0.8));
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+      const e = d3.easeCubicInOut(t);
+      view = interp(e);
+      progress = p0 + (p1 - p0) * e;
+      draw();
+      if (t < 1) anim = requestAnimationFrame(tick);
+    };
+    anim = requestAnimationFrame(tick);
+  }
+
+  // Steps and progress dots.
+  const steps = [...document.querySelectorAll('.step')];
+  const nav = document.getElementById('progress');
+  const dots = steps.map((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', s.getAttribute('aria-label') || `Step ${i + 1}`);
+    b.innerHTML = '<span></span>';
+    b.addEventListener('click', () => s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }));
+    nav.appendChild(b);
+    return b;
+  });
+  let currentStep = -1;
+  function activate(i) {
+    if (i === currentStep) return;
+    currentStep = i;
+    const s = steps[i];
+    activePin = Number(s.dataset.pin);
+    document.body.classList.toggle('immersive', s.dataset.immersive === '1');
+    dots.forEach((d, j) => j === i ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'));
+    flyTo(s.dataset.view, activePin);
+  }
+  // A step becomes active as its card enters from below (section top passes 85% of the
+  // window), so the map is already flying while the card rises and has landed by the
+  // time the card pins at center.
+  let ticking = false;
+  function pickStep() {
+    ticking = false;
+    const line = innerHeight * 0.85;
+    let idx = 0;
+    steps.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) idx = i; });
+    activate(idx);
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(pickStep); } }, { passive: true });
+
+  function readColors() {
+    C.water = css('--water'); C.land = css('--land'); C.landHi = css('--land-hi');
+    C.ink = css('--ink'); C.paper = css('--paper'); C.rust = css('--rust');
+    C.burgundy = css('--burgundy'); C.pine = css('--pine'); C.body = css('--body');
+  }
+
+  readColors();
+  addEventListener('resize', resize);
+  resize();
+  activate(0);
+  view = targetFor('us');
+  draw();
+
+  fetch('storymap-data.json').then(r => r.json()).then(d => {
+    paths = { nation: new Path2D(d.nation), states: new Path2D(d.states), va: new Path2D(d.va), counties: new Path2D(d.counties) };
+    if (d.detail) {
+      paths.detail = Object.fromEntries(Object.entries(d.detail).map(([key, s]) => [key, new Path2D(s)]));
+      paths.roads = (d.roads || []).filter(r => !/^(Interstate|I-)/.test(r.t));
+      paths.peaks = d.peaks || [];
+      useStreetZoom();
+      if (currentStep >= 0) { const s = steps[currentStep]; currentStep = -1; activate(steps.indexOf(s)); }
+    }
+    draw();
+  }).catch(() => { readout.textContent = 'Map data did not load. Reload the page to try again.'; });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+</body></html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding Party · Heather &amp; Jack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+body { margin: 0; }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr); gap: 88px; }
+.side h2 { font-size: clamp(32px, 3.6vw, 42px); padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 32px; }
+.person { display: flex; flex-direction: column; gap: 6px; }
+.person .photo { aspect-ratio: 4 / 5; margin-bottom: 12px; }
+.person h3 { font-size: 26px; line-height: 1.15; }
+.person .role { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--rust); }
+.person .md { font-size: 17px; color: var(--ink-soft); line-height: 1.5; margin-top: 4px; }
+.person:first-of-type .photo { background: #CBD5D8; }
+
+.officiant { background: var(--card); border: 1px solid var(--line); display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: center; padding: 36px; }
+.officiant .photo { aspect-ratio: 4 / 5; }
+.officiant .text { display: flex; flex-direction: column; gap: 10px; }
+.officiant h2 { font-size: 36px; }
+.family { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
+.family > div { display: flex; flex-direction: column; gap: 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+.family .md { color: var(--ink-soft); }
+
+@media (max-width: 900px) {
+  .sides { gap: 64px; }
+}
+@media (max-width: 560px) {
+  .people { gap: 32px 16px; }
+  .person h3 { font-size: 22px; }
+  .officiant { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+  .officiant .photo { max-width: 220px; }
+  .family { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .family > div { padding-block: 18px; }
+}
+</style>
+</head>
+<body>
+
+<section class="wash page-head">
+  <canvas class="watercolor" data-seed="9" data-horizon="0.6" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="names" href="index.html">Heather &amp; Jack</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="story.html">Our Story</a>
+        <a href="party.html" aria-current="page">Wedding Party</a>
+        <a href="stay.html">Travel &amp; Stay</a>
+        <!-- RSVP link, off until the form is ready:
+        <a class="rsvp" href="index.html#reply">RSVP</a> -->
+        <span class="rsvp soon" data-c="nav|RSVP">RSVP coming soon</span>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <span class="eyebrow" data-c="party.intro|Eyebrow">October 30, 2027</span>
+    <h1 data-c="party.intro|Title">Wedding Party</h1>
+    <p class="lede" data-c="party.intro|Lede">The people standing up with us, and how we know them.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap sides">
+    <div class="side">
+      <h2 data-c="party.heather|Heading">Bridesmaids</h2>
+      <div class="people" data-c-each="party.heather">
+        <template>
+          <article class="person">
+            <div class="photo" data-i-photo="Photo">Photo</div>
+            <span class="role" data-i="Role"></span>
+            <h3 data-i="@heading"></h3>
+            <div class="md" data-i-md></div>
+          </article>
+        </template>
+      </div>
+    </div>
+    <div class="side">
+      <h2 data-c="party.jack|Heading">Groomsmen</h2>
+      <div class="people" data-c-each="party.jack">
+        <template>
+          <article class="person">
+            <div class="photo" data-i-photo="Photo">Photo</div>
+            <span class="role" data-i="Role"></span>
+            <h3 data-i="@heading"></h3>
+            <div class="md" data-i-md></div>
+          </article>
+        </template>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="officiant">
+      <div class="photo">Photo</div>
+      <div class="text">
+        <span class="eyebrow" data-c="party.officiant|Eyebrow">Officiant</span>
+        <h2 data-c="party.officiant|Name">[Name]</h2>
+        <div class="md" style="color: var(--ink-soft);" data-c-md="party.officiant"><p>[A sentence on who they are and why you asked them to marry you.]</p></div>
+      </div>
+    </div>
+    <div class="family" data-c-each="party.family">
+      <template><div><span class="eyebrow" data-i="@heading"></span><div class="md" data-i-md></div></div></template>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="names" data-c="footer|Names">Heather &amp; Jack</span>
+    <span class="when" data-c="footer|When">October 30, 2027 · Stanardsville, Virginia</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a><a href="story.html">Our Story</a><a href="stay.html">Travel &amp; Stay</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
