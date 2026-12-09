@@ -78,6 +78,22 @@ Each row is one stop, in the order they appear. Edit it in Excel, Numbers, or Go
 
 ---
 
+## 2b. The weekend map: `stay-map.csv`
+
+The interactive map on the Travel & Stay page (events and wedding party cabins) reads `stay-map.csv`. One row per place:
+
+| Column | What it does |
+| --- | --- |
+| **Name** | Shown in the list and the pin's popup. |
+| **Type** | `Event` (copper circle) or `Cabin` (blue square). |
+| **Label** | The line under the name, e.g. who's staying there or the event's day and time. |
+| **Coordinate** | `latitude, longitude`. Right-click the spot in Google Maps and click the numbers to copy them. Leave blank and the place is listed as "location coming soon" and left off the map. |
+| **Link** | Optional link for the popup, e.g. the cabin's listing page. |
+
+Places with the same coordinate share one pin (the Welcome Party and Reception are both at the pavilion). The map zooms to fit whatever has coordinates.
+
+Keep reservation numbers and anything private out of this file: the site is public.
+
 ## 3. The words: `content.md`
 
 Every heading, paragraph, schedule item, wedding party member, hotel, and FAQ-style list on the site comes from `content.md`. The comment at the top of that file explains the format. Short version:
