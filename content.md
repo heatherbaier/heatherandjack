@@ -300,6 +300,58 @@ Area: Greene & Albemarle counties
 [One or two you recommend.]
 
 
+# ───────────── THINGS TO DO ─────────────
+
+## todo.intro
+Eyebrow: While you’re in town
+Title: Things to Do
+Lede: A few of our favorite places near the mountain.
+
+## todo.places
+<!--
+One "###" per place; the heading is its name. Fields (all optional):
+  Category: Hiking, Brewery, Cidery & orchard, ... (places with the same
+            category get grouped under a filter button)
+  Distance: shown as written, e.g. "25 min drive from the venue"
+  Coordinate: latitude, longitude. If you leave Distance blank, the page
+            shows the straight-line miles from the venue instead.
+  Photos: up to 3 photo paths separated by commas, e.g.
+            photos/todo/old-rag-1.jpg, photos/todo/old-rag-2.jpg
+  Link: website for more info (shows a "More info" button)
+Then a short description underneath.
+-->
+
+### [Trail name]
+Category: Hiking
+Distance: [__] min drive from the venue
+
+[A short description: how long the hike is, how hard, and what you see from the top.]
+
+### [Trail name]
+Category: Hiking
+Distance: [__] min drive from the venue
+
+[A short description.]
+
+### [Trail name]
+Category: Hiking
+Distance: [__] min drive from the venue
+
+[A short description.]
+
+### Devils Backbone Brewing Company
+Category: Brewery
+Distance: [__] min drive from the venue
+
+[A short description: what to order, and why you love it.]
+
+### Bold Rock at Carter Mountain Orchard
+Category: Cidery & orchard
+Distance: [__] min drive from the venue
+
+[A short description: cider on the mountain, and apple picking in the fall.]
+
+
 # ───────────── FOOTER (every page) ─────────────
 
 ## footer

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Things to Do · Heather &amp; Jack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+body { margin: 0; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
+.filters button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border: 1px solid var(--line); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+.filters button:hover { border-color: var(--ink); color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.filters button:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+.places { display: flex; flex-direction: column; gap: 88px; }
+.place { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+.place:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.place:nth-child(even) .gallery { order: 2; }
+.place .text { display: flex; flex-direction: column; gap: 12px; }
+.place h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; }
+.place .dist { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.place .md { color: var(--ink-soft); }
+.place .btn { align-self: flex-start; margin-top: 8px; }
+
+.gallery { display: grid; gap: 10px; aspect-ratio: 4 / 3; max-width: 100%; }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+.gallery.n2 { grid-template-columns: 1fr 1fr; }
+.gallery.n3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+.gallery.n3 img:first-child { grid-row: 1 / 3; }
+.gallery.none { background: #D6DDDF; align-items: end; padding: 16px; box-sizing: border-box; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #4A5864; }
+
+@media (max-width: 860px) {
+  .place, .place:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .place:nth-child(even) .gallery { order: 0; }
+  .places { gap: 64px; }
+}
+</style>
+</head>
+<body>
+
+<section class="wash page-head">
+  <canvas class="watercolor" data-seed="29" data-horizon="0.6" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="names" href="index.html">Heather &amp; Jack</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="story.html">Our Story</a>
+        <a href="party.html">Wedding Party</a>
+        <a href="stay.html">Travel &amp; Stay</a>
+        <a href="todo.html" aria-current="page">Things to Do</a>
+        <!-- RSVP link, off until the form is ready:
+        <a class="rsvp" href="index.html#reply">RSVP</a> -->
+        <span class="rsvp soon" data-c="nav|RSVP">RSVP coming soon</span>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <span class="eyebrow" data-c="todo.intro|Eyebrow">While you’re in town</span>
+    <h1 data-c="todo.intro|Title">Things to Do</h1>
+    <p class="lede" data-c="todo.intro|Lede">A few of our favorite places near the mountain.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="filters" id="filters" role="group" aria-label="Show places by type"></div>
+    <!-- Places are built from the todo.places block in content.md. -->
+    <div class="places" id="places"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="names" data-c="footer|Names">Heather &amp; Jack</span>
+    <span class="when" data-c="footer|When">October 30, 2027 · Stanardsville, Virginia</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a><a href="story.html">Our Story</a><a href="party.html">Wedding Party</a><a href="stay.html">Travel &amp; Stay</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script>
+// Builds one card per "###" item in the todo.places block of content.md.
+// Fields: Category, Distance, Coordinate, Link, Photos (up to 3 paths, separated by commas).
+(() => {
+  const VENUE = [38.335859947293194, -78.48485026061812];
+  const milesFromVenue = (lat, lon) => {
+    const R = 3958.8, rad = Math.PI / 180;
+    const dLat = (lat - VENUE[0]) * rad, dLon = (lon - VENUE[1]) * rad;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(VENUE[0] * rad) * Math.cos(lat * rad) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+  };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  Site.content().then((c) => {
+    const block = c['todo.places'];
+    const wrap = document.getElementById('places');
+    if (!block || !block.items.length) { wrap.appendChild(el('p', 'md', 'Recommendations coming soon.')); return; }
+
+    const cards = block.items.map((it) => {
+      const f = it.fields;
+      const card = el('article', 'place');
+      card.dataset.category = f.Category || '';
+
+      const photos = (f.Photos || '').split(',').map((p) => Site.photoUrl(p)).filter(Boolean).slice(0, 3);
+      const gal = el('div', 'gallery ' + (photos.length ? 'n' + photos.length : 'none'));
+      if (photos.length) {
+        photos.forEach((src, i) => { const img = new Image(); img.src = src; img.loading = 'lazy'; img.alt = `${it.heading}, photo ${i + 1}`; gal.appendChild(img); });
+      } else gal.textContent = 'Photos coming soon';
+
+      const text = el('div', 'text');
+      if (f.Category) text.appendChild(el('span', 'eyebrow', f.Category));
+      text.appendChild(el('h2', null, it.heading));
+      let dist = f.Distance || '';
+      const [lat, lon] = (f.Coordinate || '').split(',').map((n) => Number(n.trim()));
+      if (!dist && Number.isFinite(lat) && Number.isFinite(lon) && (f.Coordinate || '').includes(',')) {
+        dist = `About ${Math.round(milesFromVenue(lat, lon))} mi from the venue`;
+      }
+      if (dist) text.appendChild(el('span', 'dist', dist));
+      if (it.html) { const md = el('div', 'md'); md.innerHTML = it.html; text.appendChild(md); }
+      if (f.Link) {
+        const a = el('a', 'btn', f['Link text'] || 'More info');
+        a.href = Site.photoUrl(f.Link); a.target = '_blank'; a.rel = 'noopener';
+        text.appendChild(a);
+      }
+      card.append(gal, text);
+      wrap.appendChild(card);
+      return card;
+    });
+
+    // Filter buttons, one per category, when there's more than one.
+    const cats = [...new Set(cards.map((c) => c.dataset.category).filter(Boolean))];
+    const bar = document.getElementById('filters');
+    if (cats.length < 2) { bar.remove(); return; }
+    const buttons = ['All', ...cats].map((cat) => {
+      const b = el('button', null, cat);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', cat === 'All' ? 'true' : 'false');
+      b.addEventListener('click', () => {
+        buttons.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        cards.forEach((card) => { card.hidden = cat !== 'All' && card.dataset.category !== cat; });
+      });
+      bar.appendChild(b);
+      return b;
+    });
+  }).catch(() => {
+    document.getElementById('places').appendChild(el('p', 'md', 'This page could not load. Reload to try again.'));
+  });
+})();
+</script>
+</body>
+</html>
