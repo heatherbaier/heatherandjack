@@ -48,7 +48,7 @@ Link: stay.html
 
 ### Kindly reply
 Big: By [date]
-Small: RSVP form coming soon
+Small: RSVP coming soon
 
 ## home.vista
 Caption: The Blue Ridge, photographed by us
