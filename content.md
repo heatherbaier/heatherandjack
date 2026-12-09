@@ -352,6 +352,7 @@ Link: https://www.dbbrewingcompany.com/location/basecamp-brewpub-meadows
 Category: Cidery & orchard
 Distance: ~50 min drive from the venue
 Link: https://nellysford.boldrock.com/
+Photos: photos/todo/IMG_1204.jpg
 
 [A short description: cider on the mountain, and apple picking in the fall.]
 
@@ -359,6 +360,7 @@ Link: https://nellysford.boldrock.com/
 Category: Apple Picking
 Distance: ~50 min drive from the venue
 Link: https://chilesfamilyorchards.com/carter-mountain-orchard/
+
 
 [A short description: cider on the mountain, and apple picking in the fall.]
 
