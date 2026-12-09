@@ -321,15 +321,17 @@ One "###" per place; the heading is its name. Fields (all optional):
 Then a short description underneath.
 -->
 
-### [Trail name]
+### [Old Rag Mountain]
 Category: Hiking
-Distance: [__] min drive from the venue
+Distance: ~50 min drive from the venue
+Link: https://www.alltrails.com/trail/us/virginia/old-rag-mountain-loop-trail
 
 [A short description: how long the hike is, how hard, and what you see from the top.]
 
-### [Trail name]
+### [Little Mountain Falls Loop]
 Category: Hiking
-Distance: [__] min drive from the venue
+Distance: ~30 min drive from the venue
+Link: https://www.alltrails.com/trail/us/virginia/little-mountain-falls-trail-loop
 
 [A short description.]
 
@@ -339,17 +341,27 @@ Distance: [__] min drive from the venue
 
 [A short description.]
 
-### Devils Backbone Brewing Company
+### Devils Backbone Basecamp
 Category: Brewery
-Distance: [__] min drive from the venue
+Distance: ~1 hour 15 minute drive from the venue
+Link: https://www.dbbrewingcompany.com/location/basecamp-brewpub-meadows
 
 [A short description: what to order, and why you love it.]
 
-### Bold Rock at Carter Mountain Orchard
+### Bold Rock Nellysford
 Category: Cidery & orchard
-Distance: [__] min drive from the venue
+Distance: ~50 min drive from the venue
+Link: https://nellysford.boldrock.com/
 
 [A short description: cider on the mountain, and apple picking in the fall.]
+
+### Carter Mountain Orchard
+Category: Apple Picking
+Distance: ~50 min drive from the venue
+Link: https://chilesfamilyorchards.com/carter-mountain-orchard/
+
+[A short description: cider on the mountain, and apple picking in the fall.]
+
 
 
 # ───────────── FOOTER (every page) ─────────────
