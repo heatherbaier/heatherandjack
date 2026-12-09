@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
 body { margin: 0; }
 .venue { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; align-items: start; }
@@ -49,7 +50,32 @@ body { margin: 0; }
 .nearby .md { color: var(--ink-soft); font-size: 18px; }
 .nearby .dist { text-transform: uppercase;  font-family: var(--mono); font-size: 13px; color: var(--muted); }
 
+/* Weekend map */
+.wmap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.wmap-map { height: 480px; border: 1px solid var(--line); background: var(--water); z-index: 0; }
+.wmap-side { display: flex; flex-direction: column; }
+.wmap-h { font-family: var(--body); font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--copper); margin: 0 0 6px; }
+.wmap-h + .wmap-list { margin-bottom: 28px; }
+.wmap-list { list-style: none; margin: 0; padding: 0; }
+.wmap-list button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; padding: 12px 4px; border-top: 1px solid var(--line); }
+.wmap-list button:hover strong, .wmap-list button[aria-pressed="true"] strong { color: var(--copper); }
+.wmap-list button:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+.wmap-list button[disabled] { cursor: default; opacity: .6; }
+.wmap-list strong { display: block; font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.2; }
+.wmap-list small { display: block; font-size: 16px; color: var(--ink-soft); }
+.wmap-dot { flex: none; width: 14px; height: 14px; margin-top: 6px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(31,43,54,.25); }
+.wmap-dot.event { border-radius: 50%; background: var(--copper); }
+.wmap-dot.cabin { border-radius: 3px; background: var(--blue); }
+.wmap-pin { display: block; width: 18px; height: 18px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); box-sizing: border-box; }
+.wmap-pin.event { border-radius: 50%; background: var(--copper); }
+.wmap-pin.cabin { border-radius: 4px; background: var(--blue); }
+.wmap-pop strong { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; margin-bottom: 2px; }
+.wmap-pop span { display: block; font-family: var(--body); font-size: 15px; color: var(--ink-soft); }
+.wmap-note { padding: 14px; font-size: 16px; color: var(--ink-soft); }
+
 @media (max-width: 900px) {
+  .wmap { grid-template-columns: minmax(0, 1fr); }
+  .wmap-map { height: 380px; }
   .venue, .hotels, .cols, .nearby { grid-template-columns: minmax(0, 1fr); }
   .venue { gap: 32px; }
 }
@@ -98,6 +124,26 @@ body { margin: 0; }
         <span><i class="v"></i>Venue</span><span><i></i>Airport</span><span><i class="t"></i>Town</span><span>- - - County line</span>
       </div>
     </figure>
+  </div>
+</section>
+
+<!-- Weekend map: events and cabins, read from stay-map.csv (see UPDATING.md). -->
+<section class="section" id="weekend-map" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-c="stay.weekendmap|Eyebrow">On the mountain</span>
+      <h2 data-c="stay.weekendmap|Heading">Where everything is</h2>
+      <div class="md" data-c-md="stay.weekendmap"><p>The wedding weekend events and the cabins our wedding party is staying in.</p></div>
+    </div>
+    <div class="wmap">
+      <div id="weekendMap" class="wmap-map" role="region" aria-label="Interactive map of the wedding events and cabins"></div>
+      <div class="wmap-side">
+        <h3 class="wmap-h">Events</h3>
+        <ul class="wmap-list" id="wmapEvents"></ul>
+        <h3 class="wmap-h">Cabins</h3>
+        <ul class="wmap-list" id="wmapCabins"></ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -199,6 +245,94 @@ body { margin: 0; }
       { xy: [804.97, 285.01], label: 'Lydia Mountain Pavilion', kind: 'venue', dx: 14, dy: -12 }
     ]
   });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+// Weekend map: one row per place in stay-map.csv (Name, Type, Label, Coordinate, Link).
+// Type "Event" draws a copper circle, anything else a blue square. Rows without a
+// Coordinate are listed as "location coming soon" and left off the map.
+(() => {
+  const mapEl = document.getElementById('weekendMap');
+  const note = (msg) => { mapEl.innerHTML = ''; const p = document.createElement('p'); p.className = 'wmap-note'; p.textContent = msg; mapEl.appendChild(p); };
+  if (!window.L) { note('The map could not load. Reload the page to try again.'); return; }
+
+  fetch('stay-map.csv', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((t) => build(Site.parseCSV(t)))
+    .catch(() => note('The map could not load. Reload the page to try again.'));
+
+  function build(rows) {
+    const map = L.map(mapEl, { scrollWheelZoom: false });
+    const streets = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19, subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+    const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
+    });
+    L.control.layers({ 'Map': streets, 'Satellite': satellite }, null, { position: 'topright' }).addTo(map);
+
+    // Places that share a coordinate (e.g. two events at the pavilion) share one pin.
+    const groups = new Map();
+    const items = rows.map((r) => {
+      const [lat, lon] = (r['Coordinate'] || '').split(',').map((n) => Number(n.trim()));
+      const ok = Number.isFinite(lat) && Number.isFinite(lon) && (r['Coordinate'] || '').includes(',');
+      const kind = /^event/i.test(r['Type'] || '') ? 'event' : 'cabin';
+      const it = { name: r['Name'] || '', label: r['Label'] || '', link: r['Link'] || '', kind, ll: ok ? [lat, lon] : null };
+      if (ok) {
+        const key = lat.toFixed(5) + ',' + lon.toFixed(5);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(it);
+        it.key = key;
+      }
+      return it;
+    });
+
+    const markers = new Map();
+    groups.forEach((list, key) => {
+      const kind = list.some((i) => i.kind === 'event') ? 'event' : 'cabin';
+      const icon = L.divIcon({ className: '', html: `<span class="wmap-pin ${kind}"></span>`, iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -10] });
+      const pop = document.createElement('div');
+      pop.className = 'wmap-pop';
+      list.forEach((i) => {
+        const s = document.createElement('strong'); s.textContent = i.name; pop.appendChild(s);
+        if (i.label) { const d = document.createElement('span'); d.textContent = i.label; pop.appendChild(d); }
+        if (i.link) { const a = document.createElement('a'); a.href = Site.photoUrl(i.link); a.textContent = 'More info'; a.target = '_blank'; a.rel = 'noopener'; pop.appendChild(a); }
+      });
+      const m = L.marker(list[0].ll, { icon, title: list.map((i) => i.name).join(' · '), alt: list.map((i) => i.name).join(', ') }).bindPopup(pop).addTo(map);
+      markers.set(key, m);
+    });
+
+    // Side list; clicking an entry flies to its pin.
+    const lists = { event: document.getElementById('wmapEvents'), cabin: document.getElementById('wmapCabins') };
+    items.forEach((it) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      const dot = document.createElement('span'); dot.className = 'wmap-dot ' + it.kind;
+      const txt = document.createElement('span');
+      const s = document.createElement('strong'); s.textContent = it.name;
+      const sm = document.createElement('small'); sm.textContent = it.ll ? it.label : 'Location coming soon';
+      txt.append(s, sm); b.append(dot, txt);
+      if (it.ll) {
+        b.addEventListener('click', () => {
+          lists.event.parentElement.querySelectorAll('button[aria-pressed]').forEach((x) => x.removeAttribute('aria-pressed'));
+          b.setAttribute('aria-pressed', 'true');
+          map.flyTo(it.ll, Math.max(map.getZoom(), 16), { duration: 0.8 });
+          markers.get(it.key).openPopup();
+        });
+      } else b.disabled = true;
+      li.appendChild(b);
+      lists[it.kind].appendChild(li);
+    });
+
+    const pts = [...groups.values()].map((l) => l[0].ll);
+    if (pts.length > 1) map.fitBounds(pts, { padding: [40, 40], maxZoom: 16 });
+    else if (pts.length === 1) map.setView(pts[0], 15);
+    else map.setView([38.3359, -78.4849], 14);
+  }
+})();
 </script>
 </body>
 </html>

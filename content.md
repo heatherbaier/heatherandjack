@@ -195,6 +195,12 @@ Button: Places to stay
 
 The pavilion sits just north of Stanardsville, in the foothills of the Blue Ridge. [A sentence on parking or the drive up, if guests need to know anything.]
 
+## stay.weekendmap
+Eyebrow: On the mountain
+Heading: Where everything is
+
+The wedding weekend events and the cabins our wedding party is staying in. Tap a name to find it on the map.
+
 ## stay.airports
 Eyebrow: Flying in
 Heading: Airports
