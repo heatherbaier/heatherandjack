@@ -111,6 +111,24 @@ Common jobs:
 
 ---
 
+## 3b. Things to Do page
+
+Each place is a `###` item under `## todo.places` in `content.md`:
+
+```
+### Example Trail
+Category: Hiking
+Distance: 25 min drive from the venue
+Photos: photos/todo/trail-1.jpg, photos/todo/trail-2.jpg, photos/todo/trail-3.jpg
+Link: https://www.example.com
+
+A short description.
+```
+
+- Put the photos in `photos/todo/`. One, two or three photos each; with none, the card shows "Photos coming soon".
+- Instead of `Distance:`, you can give `Coordinate: latitude, longitude` and the page shows the straight-line miles from the venue.
+- Places that share a `Category` get a filter button at the top of the page.
+
 ## 4. Checking changes before you push
 
 The site reads its files with `fetch`, so it won't work by double-clicking `index.html`. From the repo folder:
