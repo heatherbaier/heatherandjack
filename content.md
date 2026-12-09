@@ -190,7 +190,7 @@ Lede: How to get to Greene County, where to stay, and what to do while you’re 
 ## stay.venue
 Eyebrow: The venue
 Heading: Lydia Mountain Pavilion
-Address: [Street address], Stanardsville, VA [ZIP]
+Address: 426 Mountain Laurel Pass, Stanardsville, VA 22973
 Button: Places to stay
 
 The pavilion sits just north of Stanardsville, in the foothills of the Blue Ridge. [A sentence on parking or the drive up, if guests need to know anything.]
@@ -228,38 +228,34 @@ Code: DCA
 Distance: 86 mi
 Drive: [__] hr
 
-## stay.hotels
+## stay.lodging
 Eyebrow: Where to stay
-Heading: Room blocks
+Heading: Lodging
+Tips heading: A few things to keep in mind
 
-We’ve reserved rooms at a few places nearby. Mention our names or use the code when you book, and book by [date] to get the group rate.
+We highly encourage guests who plan to stay overnight to reserve a cabin or lodge room on-site at Lydia Mountain. On-site accommodations are just minutes from the ceremony and reception, making for a relaxing and enjoyable weekend.
 
-### [Hotel name]
-Type: Room block
-Where: Charlottesville
-Drive: [__] min to the venue
-Rate: $[___] / night
-Code: [CODE]
-Book by: [Date]
-Link: #
-Button: Book a room
+### Walking distance & golf carts
+Many cabins and the Lodge are within walking distance of the ceremony & reception site at the Pavilion (426 Mountain Laurel Pass, Stanardsville, VA 22973). On the wedding day, a limited number of golf carts will also be available to shuttle guests between the pavilion and nearby cabins as needed. Please note that golf carts are only permitted on Lydia Mountain property and cannot be used to travel along the main state road or to cabins not surrounding the Pavilion.
 
-### [Inn or hotel name]
-Type: Room block
-Where: [Ruckersville or Stanardsville]
-Drive: [__] min to the venue
-Rate: $[___] / night
-Code: [CODE]
-Book by: [Date]
-Link: #
-Button: Book a room
+### Check the distance before booking
+Some cabins may appear close to the pavilion on the map, but mountain roads don't always make for a quick trip! We recommend looking at the driving distance before choosing your cabin if being close to the festivities is important to you.
 
-### Cabins & rentals
-Type: On your own
-Where: Greene County and the Blue Ridge
+### If you'll be imbibing...
+If you plan to enjoy a few drinks during the reception, we strongly recommend booking a room in the Lodge or one of the nearby cabins. The roads around Lydia Mountain are beautiful, but they are also narrow, winding mountain roads. We'd much rather know everyone gets back safely than have anyone driving after celebrating.
 
-Good for families or groups splitting a house. Look around Stanardsville, Ruckersville, or along the edge of Shenandoah National Park for the shortest drive.
+## stay.booking
+Heading: Booking Your Stay
+Button: Book at Lydia Mountain Lodge
+Link: https://www.lydiamountainlodge.com/
 
+To reserve a cabin or Lodge room, please book directly through Lydia Mountain Lodge: [lydiamountainlodge.com](https://www.lydiamountainlodge.com/)
+
+We recommend booking early, as on-site accommodations are limited and are available on a first-come, first-served basis (and there are other wedding venues on site).
+
+If you have any questions about accommodations, which cabins are closest to the pavilion, or anything else related to your stay, please don't hesitate to reach out! We'd be happy to help.
+
+<!-- The "Getting to the pavilion" section below is switched off on the page for now (commented out in stay.html). -->
 ## stay.dayof
 Eyebrow: The wedding day
 Heading: Getting to the pavilion
@@ -272,33 +268,6 @@ Heading: Getting to the pavilion
 
 ### What to wear
 Late October evenings in the mountains get cold. Bring a warm layer, and choose shoes that can handle grass or gravel.
-
-## stay.nearby
-Eyebrow: While you’re here
-Heading: Nearby
-
-[A line about what you love about this part of Virginia.]
-
-### Shenandoah National Park & Skyline Drive
-Area: West of Stanardsville
-
-[Your favorite overlook or trail.]
-
-### Downtown Mall
-Area: Charlottesville
-
-[A restaurant or coffee shop you’d send people to.]
-
-### Monticello
-Area: Near Charlottesville
-
-[A note, or replace with somewhere you like better.]
-
-### Wineries, cideries & orchards
-Area: Greene & Albemarle counties
-
-[One or two you recommend.]
-
 
 # ───────────── THINGS TO DO ─────────────
 

@@ -50,6 +50,15 @@ body { margin: 0; }
 .nearby .md { color: var(--ink-soft); font-size: 18px; }
 .nearby .dist { text-transform: uppercase;  font-family: var(--mono); font-size: 13px; color: var(--muted); }
 
+/* Lodging */
+#stay .section-head .md { max-width: 720px; color: var(--ink-soft); }
+.tips-h { font-family: var(--body); font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--copper); margin: 8px 0 20px; }
+.tips h3 { font-size: 24px; line-height: 1.2; }
+.booking { margin-top: 56px; background: var(--card); border: 1px solid var(--line); padding: 36px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
+.booking-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.booking h3 { font-size: 30px; }
+.booking .md { color: var(--ink-soft); font-size: 18px; }
+
 /* Weekend map */
 .wmap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 .wmap-map { height: 480px; border: 1px solid var(--line); background: var(--water); z-index: 0; }
@@ -170,30 +179,26 @@ body { margin: 0; }
 <section class="section" id="stay" style="background: var(--paper-2);">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow" data-c="stay.hotels|Eyebrow">Where to stay</span>
-      <h2 data-c="stay.hotels|Heading">Room blocks</h2>
-      <div class="md" data-c-md="stay.hotels"><p>We’ve reserved rooms at a few places nearby.</p></div>
+      <span class="eyebrow" data-c="stay.lodging|Eyebrow">Where to stay</span>
+      <h2 data-c="stay.lodging|Heading">Lodging</h2>
+      <div class="md" data-c-md="stay.lodging"></div>
     </div>
-    <div class="hotels" data-c-each="stay.hotels">
-      <template>
-        <article class="hotel">
-          <span class="eyebrow" data-i="Type"></span>
-          <h3 data-i="@heading"></h3>
-          <span class="where" data-i="Where"></span>
-          <dl data-i-if="Rate">
-            <dt data-i-if="Drive">Drive</dt><dd data-i-if="Drive" data-i="Drive"></dd>
-            <dt data-i-if="Rate">Rate</dt><dd data-i-if="Rate" data-i="Rate"></dd>
-            <dt data-i-if="Code">Code</dt><dd data-i-if="Code" data-i="Code" style="font-family: var(--mono);"></dd>
-            <dt data-i-if="Book by">Book by</dt><dd data-i-if="Book by" data-i="Book by"></dd>
-          </dl>
-          <div class="md" style="color: var(--ink-soft); font-size: 18px;" data-i-md></div>
-          <a class="btn" data-i-if="Link" data-i-href="Link" data-i="Button">Book a room</a>
-        </article>
-      </template>
+    <h3 class="tips-h" data-c="stay.lodging|Tips heading">A few things to keep in mind</h3>
+    <div class="cols tips" data-c-each="stay.lodging">
+      <template><div><h3 data-i="@heading"></h3><div class="md" data-i-md></div></div></template>
+    </div>
+    <div class="booking">
+      <div class="booking-text">
+        <h3 data-c="stay.booking|Heading">Booking Your Stay</h3>
+        <div class="md" data-c-md="stay.booking"></div>
+      </div>
+      <a class="btn solid" href="https://www.lydiamountainlodge.com/" target="_blank" rel="noopener" data-c-href="stay.booking|Link" data-c="stay.booking|Button">Book at Lydia Mountain Lodge</a>
     </div>
   </div>
 </section>
 
+<!-- "Getting to the pavilion" (shuttle, parking, what to wear) is switched off for now.
+     Its text is still in content.md under stay.dayof; remove these comment markers to bring it back.
 <section class="section">
   <div class="wrap">
     <div class="section-head">
@@ -205,19 +210,7 @@ body { margin: 0; }
     </div>
   </div>
 </section>
-
-<section class="section" style="padding-top: 0;">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow" data-c="stay.nearby|Eyebrow">While you’re here</span>
-      <h2 data-c="stay.nearby|Heading">Nearby</h2>
-      <div class="md" data-c-md="stay.nearby"></div>
-    </div>
-    <ul class="nearby" data-c-each="stay.nearby">
-      <template><li><span class="dist" data-i="Area"></span><strong data-i="@heading"></strong><div class="md" data-i-md></div></li></template>
-    </ul>
-  </div>
-</section>
+-->
 
 <footer class="site-footer">
   <div class="wrap">
