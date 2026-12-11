@@ -31,7 +31,7 @@ Date: Saturday, October 30, 2027
 Venue: Lydia Mountain Pavilion · Stanardsville, Virginia
 
 ## home.welcome
-Heading: We’re getting married in the Blue Ridge this fall, and we’d love for you to be there.
+Heading: We’re getting married next Fall, and we’d love to see you there!
 Signature: Heather & Jack
 
 [A few sentences in your own voice: why this place, what the weekend will feel like, and that you can’t wait to see everyone. This is the paragraph guests actually read, so it should sound like the two of you.]
@@ -97,17 +97,17 @@ Lede: The people standing up with us, and how we know them.
 ## party.heather
 Heading: Bridesmaids
 
-### [Name]
+### Colleen Feagan
 Role: Maid of Honor
 
 [How you know them, in a sentence or two.]
 
-### [Name]
+### Andrea Zourou
 Role: Bridesmaid
 
 [How you know them.]
 
-### [Name]
+### Noah Donald
 Role: Bridesmaid
 
 [How you know them.]
