@@ -125,13 +125,15 @@ Photo: photos/party/groomsmenSam.jpg
 
 [How you know them, in a sentence or two.]
 
-### [Name]
+### Isaac Ginnodo
 Role: Groomsman
+Photo: photos/party/groomsmenSack.jpg
 
 [How you know them.]
 
-### [Name]
+### Matt Culliton
 Role: Groomsman
+Photo: photos/party/groomsmenMatt.jpg
 
 [How you know them.]
 
