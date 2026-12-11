@@ -167,15 +167,19 @@ One "###" per vendor; the heading is the business name.
 
 ### Heart & Soul Weddings
 Role: Wedding Planner
+Link: https://www.heartandsoulweddings.com/
 
 ### Tori Parker Photography
 Role: Photographer
+Link: https://www.toriparkerphoto.com/
 
 ### Timber Pizza Co.
 Role: Welcome Party Catering
+Link: https://www.timberpizza.com/
 
 ### Hank's Grille & Catering
 Role: Reception Catering
+Link: https://www.hanksgrilleandcatering.com/
 
 ### Nate Krause
 Role: Ceremony & Cocktail Hour Music
