@@ -32,9 +32,6 @@ Venue: Lydia Mountain Pavilion · Stanardsville, Virginia
 
 ## home.welcome
 Heading: We’re getting married next Fall, and we’d love to see you there!
-Signature: Heather & Jack
-
-[A few sentences in your own voice: why this place, what the weekend will feel like, and that you can’t wait to see everyone. This is the paragraph guests actually read, so it should sound like the two of you.]
 
 ## home.photos
 Credit: Photos by Tori Parker Photography
