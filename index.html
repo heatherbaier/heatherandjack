@@ -33,6 +33,10 @@
 .photos .photo:nth-child(2) { background: #CBD5D8; }
 
 section[data-photo-group] { padding-bottom: 96px; }
+.photo-credit { margin-top: 12px; text-align: right; font-size: 15px; font-style: italic; color: var(--muted); }
+.photo-credit a { color: inherit; }
+.photo-credit a[href] { text-decoration-color: var(--line); text-underline-offset: 3px; }
+.photo-credit a[href]:hover { color: var(--copper); }
 .weekend { background: var(--night); color: var(--paper); }
 .weekend .wrap { padding-block: 88px; display: flex; flex-direction: column; gap: 40px; }
 .weekend-head { display: flex; flex-direction: column; gap: 12px; text-align: center; }
@@ -114,6 +118,7 @@ section[data-photo-group] { padding-bottom: 96px; }
       <div class="photo" data-photo-base="photos/engagement/eng3" data-photo-alt="Heather and Jack, engagement photo"></div>
       <div class="photo" data-photo-base="photos/engagement/eng2" data-photo-alt="Heather and Jack, engagement photo"></div>
     </div>
+    <p class="photo-credit"><a data-c="home.photos|Credit" data-c-href="home.photos|Link" target="_blank" rel="noopener">Photos by Tori Parker Photography</a></p>
   </div>
 </section>
 
