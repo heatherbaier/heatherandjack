@@ -65,7 +65,7 @@ Each row is one stop, in the order they appear. Edit it in Excel, Numbers, or Go
 | **Location Name** | yes | Card title and the pin's label. |
 | **Description** | yes | The italic line under the title. |
 | **Coordinate** | yes | `latitude, longitude` (e.g. `38.3358, -78.4848`). Right-click a spot in Google Maps to copy it. |
-| **Zoom** | yes | `General` (regional view) or `Exact` (close-up). Or a number for a custom zoom: 40 is General, 700 is Exact, 260 is in between. |
+| **Zoom** | yes | `General` (regional view, zoom 9) or `Exact` (street level, zoom 16). Or a web-map zoom number from 3 (whole country) to 18 (single buildings); 12–13 shows a whole town. |
 | **Date** | yes | Small heading above the title (e.g. `Fall 2022`). |
 | **Photo** | optional | Path to a photo, e.g. `photos/story/midland.jpg`. Leave blank for no photo. |
 | **Story** | optional | A paragraph for the card. Markdown works (`**bold**`, `*italic*`, links). |
