@@ -50,9 +50,6 @@ Link: stay.html
 Big: By [date]
 Small: RSVP coming soon
 
-## home.vista
-Caption: The Blue Ridge, photographed by us
-
 ## home.schedule
 Eyebrow: The Weekend
 Heading: Schedule

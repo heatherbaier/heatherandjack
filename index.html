@@ -45,9 +45,6 @@
 .story .mapframe { aspect-ratio: 16 / 10; }
 .story .btn { align-self: flex-start; }
 
-.vista { position: relative; }
-.vista img { display: block; width: 100%; height: clamp(320px, 48vw, 640px); object-fit: cover; }
-.vista figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px max(24px, env(safe-area-inset-left, 0px)); background: linear-gradient(to top, rgba(20,32,44,.55), rgba(20,32,44,0)); color: #F4F2ED; font-style: italic; font-size: 17px; }
 
 .weekend { background: var(--night); color: var(--paper); }
 .weekend .wrap { padding-block: 96px; display: flex; flex-direction: column; gap: 48px; }
@@ -142,11 +139,6 @@
     </template>
   </div>
 </section>
-
-<figure class="vista" style="margin: 0;">
-  <img src="photos/scenery/ridge-mist.jpg" alt="Forested Blue Ridge ridgelines under low clouds, seen from a granite outcrop." loading="lazy">
-  <figcaption data-c="home.vista|Caption">The Blue Ridge, photographed by us</figcaption>
-</figure>
 
 <section class="weekend">
   <div class="wrap">
