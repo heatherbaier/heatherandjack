@@ -132,19 +132,19 @@ Role: Groomsman
 
 ## party.officiant
 Eyebrow: Officiant
-Name: [Name]
+Name: TBD
 
 [A sentence on who they are and why you asked them to marry you.]
 
 ## party.family
-### Heather’s parents
+### Heather’s parents, Jeannie & Patrick
 [Names]
 
-### Jack’s parents
+### Jack’s parents, Kathleen & Dave
 [Names]
 
 ### Ring bearer
-[Dog’s name], our dog
+Milo
 
 
 ## party.vendors
@@ -161,19 +161,19 @@ One "###" per vendor; the heading is the business name.
 
 [A line of thanks to everyone who helped make the weekend happen.]
 
-### [Business name]
+### Heart & Soul Weddings
 Role: Wedding Planner
 
-### [Business name]
+### Tori Parker Photography
 Role: Photographer
 
-### [Business name]
+### Timber Pizza Co.
 Role: Welcome Party Catering
 
-### [Business name]
+### Hank's Grille & Catering
 Role: Reception Catering
 
-### [Business name]
+### Nate Krause
 Role: Ceremony & Cocktail Hour Music
 
 
