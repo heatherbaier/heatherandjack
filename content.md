@@ -220,6 +220,13 @@ Distance: 14 mi
 Drive: [__] min
 Note: A small airport, but United flies direct between Charlottesville and Chicago.
 
+### Lynchburg Regional
+Code: LYH
+Coordinate: 37.3267, -79.2011
+Distance: 80 mi
+Drive: [__] hr
+Note: Also small, and also has direct United flights to and from Chicago.
+
 ### Washington Dulles International
 Code: IAD
 Coordinate: 38.9531, -77.4565
