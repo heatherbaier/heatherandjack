@@ -14,12 +14,25 @@ body { margin: 0; }
 .venue { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; align-items: start; }
 .venue .text { display: flex; flex-direction: column; gap: 18px; }
 .venue .text p { color: var(--ink-soft); }
-.venue .mapframe { aspect-ratio: 4 / 3; margin: 0; }
+.area-map { height: 440px; border: 1px solid var(--line); background: var(--water); z-index: 0; }
+.part-title { font-size: clamp(46px, 6vw, 72px); line-height: 1; padding-bottom: 20px; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
+.sub-h { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.08; }
+.subsection { margin-top: 88px; padding-top: 48px; border-top: 1px solid var(--line); }
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; }
+.jump a { color: var(--ink); text-decoration: none; padding-block: 10px; border-bottom: 1px solid var(--copper); }
+.jump a:hover { color: var(--copper); }
+.air-pin { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); box-sizing: border-box; }
+.air-pin svg { width: 16px; height: 16px; fill: #fff; transform: rotate(45deg); }
+.venue-pin { display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--copper); border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(164,83,43,.22), 0 1px 4px rgba(0,0,0,.35); box-sizing: border-box; }
+.leaflet-tooltip.air-tip, .leaflet-tooltip.venue-tip { font-family: var(--body); font-size: 15px; color: var(--ink); background: rgba(251,250,247,.95); border: 1px solid var(--line); border-radius: 2px; box-shadow: none; padding: 2px 8px; }
+.leaflet-tooltip.air-tip b { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; }
+.leaflet-tooltip.venue-tip { font-style: italic; }
+.leaflet-tooltip.air-tip::before, .leaflet-tooltip.venue-tip::before { display: none; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 10px; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
-.legend i { display: inline-block; width: 9px; height: 9px; background: var(--ink); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); }
+.legend i.l { width: 22px; height: 0; border-radius: 0; background: none; border-top: 2px dashed var(--blue-2); }
 .legend i.v { border-radius: 50%; background: var(--copper); width: 11px; height: 11px; }
-.legend i.t { border-radius: 50%; background: #6E5A46; width: 6px; height: 6px; }
 
 .table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .table th { text-align: left; font-weight: 400; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); padding: 0 16px 12px 0; border-bottom: 1px solid var(--ink); }
@@ -51,7 +64,7 @@ body { margin: 0; }
 .nearby .dist { text-transform: uppercase;  font-family: var(--mono); font-size: 13px; color: var(--muted); }
 
 /* Lodging */
-#stay .section-head .md { max-width: 720px; color: var(--ink-soft); }
+#stay .section-head .md, #travel .section-head .md { max-width: 720px; color: var(--ink-soft); }
 .tips-h { font-family: var(--body); font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--copper); margin: 8px 0 20px; }
 .tips h3 { font-size: 24px; line-height: 1.2; }
 .booking { margin-top: 56px; background: var(--card); border: 1px solid var(--line); padding: 36px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
@@ -87,6 +100,8 @@ body { margin: 0; }
   .wmap-map { height: 380px; }
   .venue, .hotels, .cols, .nearby { grid-template-columns: minmax(0, 1fr); }
   .venue { gap: 32px; }
+  .area-map { height: 360px; }
+  .part-title { margin-bottom: 32px; }
 }
 </style>
 </head>
@@ -112,56 +127,40 @@ body { margin: 0; }
   <div class="wrap">
     <span class="eyebrow" data-c="stay.intro|Eyebrow">Stanardsville, Virginia</span>
     <h1 data-c="stay.intro|Title">Travel &amp; Stay</h1>
+    <nav class="jump" aria-label="On this page"><a href="#venue" data-c="stay.parts|Venue">Venue</a><a href="#travel" data-c="stay.parts|Travel">Travel</a><a href="#stay" data-c="stay.parts|Stay">Stay</a></nav>
     <p class="lede" data-c="stay.intro|Lede">How to get to Greene County, where to stay, and what to do while you’re here.</p>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap venue">
-    <div class="text">
-      <span class="eyebrow" data-c="stay.venue|Eyebrow">The venue</span>
-      <h2 style="font-size: clamp(36px, 4.5vw, 48px); line-height: 1.08;" data-c="stay.venue|Heading">Lydia Mountain Pavilion</h2>
-      <p data-c="stay.venue|Address">[Street address], Stanardsville, VA [ZIP]</p>
-      <span class="coords" style="color: var(--muted);">38.3359° N &nbsp; 78.4849° W</span>
-      <div class="md" data-c-md="stay.venue"><p>The pavilion sits just north of Stanardsville, in the foothills of the Blue Ridge.</p></div>
-      <a class="btn" href="#stay" data-c="stay.venue|Button">Places to stay</a>
-    </div>
-    <figure style="margin: 0;">
-      <div class="mapframe">
-        <canvas id="areaMap" role="img" aria-label="Map of central and northern Virginia showing Lydia Mountain Pavilion near Stanardsville, nearby Charlottesville, and the Charlottesville, Richmond, Dulles and Reagan National airports."></canvas>
-      </div>
-      <div class="legend" aria-hidden="true">
-        <span><i class="v"></i>Venue</span><span><i></i>Airport</span><span><i class="t"></i>Town</span><span>- - - County line</span>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<!-- Weekend map: events and cabins, read from stay-map.csv (see UPDATING.md). -->
-<section class="section" id="weekend-map" style="padding-top: 0;">
+<!-- Venue -->
+<section class="section part" id="venue">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow" data-c="stay.weekendmap|Eyebrow">On the mountain</span>
-      <h2 data-c="stay.weekendmap|Heading">Where everything is</h2>
-      <div class="md" data-c-md="stay.weekendmap"><p>The wedding weekend events and the cabins our wedding party is staying in.</p></div>
-    </div>
-    <div class="wmap">
-      <div id="weekendMap" class="wmap-map" role="region" aria-label="Interactive map of the wedding events and cabins"></div>
-      <div class="wmap-side">
-        <h3 class="wmap-h">Events</h3>
-        <ul class="wmap-list" id="wmapEvents"></ul>
-        <h3 class="wmap-h">Cabins</h3>
-        <ul class="wmap-list" id="wmapCabins"></ul>
+    <h2 class="part-title" data-c="stay.parts|Venue">Venue</h2>
+    <div class="venue">
+      <div class="text">
+        <h3 class="sub-h" data-c="stay.venue|Heading">Lydia Mountain Pavilion</h3>
+        <p data-c="stay.venue|Address">426 Mountain Laurel Pass, Stanardsville, VA 22973</p>
+        <span class="coords" style="color: var(--muted);">38.3359° N &nbsp; 78.4849° W</span>
+        <div class="md" data-c-md="stay.venue"><p>The pavilion sits just north of Stanardsville, in the foothills of the Blue Ridge.</p></div>
+        <a class="btn" href="#stay" data-c="stay.venue|Button">Places to stay</a>
       </div>
+      <figure style="margin: 0;">
+        <div id="areaMap" class="area-map" role="region" aria-label="Interactive map of Lydia Mountain Pavilion and the nearby airports: Charlottesville, Washington Dulles, Richmond and Reagan National."></div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="v"></i>Venue</span><span><i class="a"></i>Airport</span><span><i class="l"></i>Straight-line distance</span>
+        </div>
+      </figure>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top: 0;">
+<!-- Travel -->
+<section class="section part" id="travel">
   <div class="wrap">
+    <h2 class="part-title" data-c="stay.parts|Travel">Travel</h2>
     <div class="section-head">
       <span class="eyebrow" data-c="stay.airports|Eyebrow">Flying in</span>
-      <h2 data-c="stay.airports|Heading">Airports</h2>
+      <h3 class="sub-h" data-c="stay.airports|Heading">Airports</h3>
       <div class="md" data-c-md="stay.airports"><p>Charlottesville is closest.</p></div>
     </div>
     <div class="tablebox">
@@ -176,11 +175,13 @@ body { margin: 0; }
   </div>
 </section>
 
-<section class="section" id="stay" style="background: var(--paper-2);">
+<!-- Stay: where to stay, then the on-the-mountain map -->
+<section class="section part" id="stay" style="background: var(--paper-2);">
   <div class="wrap">
+    <h2 class="part-title" data-c="stay.parts|Stay">Stay</h2>
     <div class="section-head">
       <span class="eyebrow" data-c="stay.lodging|Eyebrow">Where to stay</span>
-      <h2 data-c="stay.lodging|Heading">Lodging</h2>
+      <h3 class="sub-h" data-c="stay.lodging|Heading">Lodging</h3>
       <div class="md" data-c-md="stay.lodging"></div>
     </div>
     <h3 class="tips-h" data-c="stay.lodging|Tips heading">A few things to keep in mind</h3>
@@ -193,6 +194,24 @@ body { margin: 0; }
         <div class="md" data-c-md="stay.booking"></div>
       </div>
       <a class="btn solid" href="https://www.lydiamountainlodge.com/" target="_blank" rel="noopener" data-c-href="stay.booking|Link" data-c="stay.booking|Button">Book at Lydia Mountain Lodge</a>
+    </div>
+
+    <!-- Weekend map: events and cabins, read from stay-map.csv (see UPDATING.md). -->
+    <div class="subsection" id="weekend-map">
+    <div class="section-head">
+      <span class="eyebrow" data-c="stay.weekendmap|Eyebrow">On the mountain</span>
+      <h3 class="sub-h" data-c="stay.weekendmap|Heading">Where everything is</h3>
+      <div class="md" data-c-md="stay.weekendmap"><p>The wedding weekend events and the cabins our wedding party is staying in.</p></div>
+    </div>
+    <div class="wmap">
+      <div id="weekendMap" class="wmap-map" role="region" aria-label="Interactive map of the wedding events and cabins"></div>
+      <div class="wmap-side">
+        <h3 class="wmap-h">Events</h3>
+        <ul class="wmap-list" id="wmapEvents"></ul>
+        <h3 class="wmap-h">Cabins</h3>
+        <ul class="wmap-list" id="wmapCabins"></ul>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -223,25 +242,56 @@ body { margin: 0; }
 </footer>
 
 <script src="site.js"></script>
-<script>
-  Site.staticMap(document.getElementById('areaMap'), {
-    center: [812, 286], span: 50, highlightVA: true,
-    points: [
-      { xy: [801.95, 281.75], label: 'Shenandoah National Park', kind: 'park' },
-      { xy: [797.85, 283.68], label: 'Harrisonburg', kind: 'town', dx: -8 },
-      { xy: [805.90, 285.73], label: 'Stanardsville', kind: 'town', dy: 12 },
-      { xy: [806.40, 291.89], label: 'Charlottesville', kind: 'town', dx: -8, dy: 6 },
-      { xy: [826.66, 299.40], label: 'Richmond', kind: 'town', dx: -8 },
-      { xy: [806.36, 289.35], label: 'CHO', kind: 'airport' },
-      { xy: [828.85, 299.79], label: 'RIC', kind: 'airport' },
-      { xy: [820.03, 267.72], label: 'IAD', kind: 'airport', dx: -10 },
-      { xy: [827.63, 268.58], label: 'DCA', kind: 'airport' },
-      { xy: [804.97, 285.01], label: 'Lydia Mountain Pavilion', kind: 'venue', dx: 14, dy: -12 }
-    ]
-  });
-</script>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+// Venue map: the pavilion and the airports listed under stay.airports in content.md.
+// Each airport needs a Coordinate field; its label shows the Code and Distance fields.
+(() => {
+  const VENUE = [38.335859947293194, -78.48485026061812];
+  const el = document.getElementById('areaMap');
+  if (!window.L) { el.textContent = 'The map could not load. Reload the page to try again.'; return; }
+  const map = L.map(el, { scrollWheelZoom: false }).setView(VENUE, 8);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19, attribution: 'Tiles &copy; Esri, HERE, Garmin, USGS, &copy; OpenStreetMap contributors'
+  }).addTo(map);
+  const plane = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+  const venueIcon = L.divIcon({ className: '', html: '<span class="venue-pin"></span>', iconSize: [22, 22], iconAnchor: [11, 11] });
+  L.marker(VENUE, { icon: venueIcon, title: 'Lydia Mountain Pavilion', zIndexOffset: 1000 }).addTo(map)
+    .bindTooltip('Lydia Mountain Pavilion', { permanent: true, direction: 'right', offset: [14, 0], className: 'venue-tip' });
+  const miles = (a, b) => {
+    const R = 3958.8, r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLon = (b[1] - a[1]) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  const pts = [VENUE];
+  Site.content().then((c) => {
+    const b = c['stay.airports'];
+    (b ? b.items : []).forEach((it) => {
+      const f = it.fields;
+      const [lat, lon] = (f.Coordinate || '').split(',').map((n) => Number(n.trim()));
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+      const ll = [lat, lon];
+      pts.push(ll);
+      const dist = f.Distance || `${Math.round(miles(VENUE, ll))} mi`;
+      L.polyline([VENUE, ll], { color: '#56718C', weight: 2, dashArray: '6 6', opacity: 0.85, interactive: false }).addTo(map);
+      const icon = L.divIcon({ className: '', html: `<span class="air-pin">${plane}</span>`, iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -14] });
+      const tip = document.createElement('span');
+      const code = document.createElement('b'); code.textContent = f.Code || it.heading;
+      tip.append(code, document.createTextNode(' · ' + dist));
+      const pop = document.createElement('div');
+      const name = document.createElement('strong'); name.textContent = it.heading; pop.appendChild(name);
+      const drive = f.Drive && !/\[/.test(f.Drive) ? ` · about ${f.Drive} drive` : '';
+      const line = document.createElement('div'); line.textContent = `${dist} straight-line${drive}`; pop.appendChild(line);
+      L.marker(ll, { icon, title: it.heading, alt: it.heading }).addTo(map)
+        .bindTooltip(tip, { permanent: true, direction: lat < VENUE[0] ? 'bottom' : 'top', offset: [0, lat < VENUE[0] ? 14 : -14], className: 'air-tip' })
+        .bindPopup(pop);
+    });
+    if (pts.length > 1) map.fitBounds(pts, { padding: [50, 50] });
+  }).catch(() => {});
+})();
+</script>
 <script>
 // Weekend map: one row per place in stay-map.csv (Name, Type, Label, Coordinate, Link).
 // Type "Event" draws a copper circle, anything else a blue square. Rows without a

@@ -185,7 +185,12 @@ Role: Ceremony & Cocktail Hour Music
 ## stay.intro
 Eyebrow: Stanardsville, Virginia
 Title: Travel & Stay
-Lede: How to get to Greene County, where to stay, and what to do while you’re here.
+Lede: The venue, how to get here, and where to stay.
+
+## stay.parts
+Venue: Venue
+Travel: Travel
+Stay: Stay
 
 ## stay.venue
 Eyebrow: The venue
@@ -210,21 +215,25 @@ Charlottesville is closest. The Washington and Richmond airports have more fligh
 
 ### Charlottesville Albemarle
 Code: CHO
+Coordinate: 38.1386, -78.4529
 Distance: 14 mi
 Drive: [__] min
 
 ### Washington Dulles International
 Code: IAD
+Coordinate: 38.9531, -77.4565
 Distance: 70 mi
 Drive: [__] hr
 
 ### Richmond International
 Code: RIC
+Coordinate: 37.5052, -77.3197
 Distance: 86 mi
 Drive: [__] hr
 
 ### Ronald Reagan Washington National
 Code: DCA
+Coordinate: 38.8512, -77.0402
 Distance: 86 mi
 Drive: [__] hr
 
