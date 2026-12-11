@@ -127,13 +127,11 @@ Photo: photos/party/groomsmenSam.jpg
 
 ### Isaac Ginnodo
 Role: Groomsman
-Photo: photos/party/groomsmenSack.jpg
 
 [How you know them.]
 
 ### Matt Culliton
 Role: Groomsman
-Photo: photos/party/groomsmenMatt.jpg
 
 [How you know them.]
 
