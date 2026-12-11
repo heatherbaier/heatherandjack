@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
 /* Layout: a fixed full-bleed map; story cards scroll over its left side (sidecar). One light, autumn look by choice. */
 :root {
@@ -30,7 +31,17 @@
 html, body { background: var(--water); color: var(--ink); }
 body { font-family: var(--body); font-size: 19px; line-height: 1.6; }
 
-#map { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#map { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; background: #E9E6DF; }
+/* Story map pins and labels */
+.sm-pin-wrap { display: flex; align-items: center; justify-content: center; }
+.sm-pin { display: block; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--rust); box-sizing: border-box; transition: all .3s ease; }
+.sm-pin.past { background: var(--rust); border-color: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+.sm-pin.last { background: var(--burgundy); border-color: #fff; }
+.sm-pin.active { width: 20px; height: 20px; background: var(--burgundy); border: 3px solid #fff; box-shadow: 0 0 0 7px rgba(164,83,43,.25), 0 1px 4px rgba(0,0,0,.35); }
+.leaflet-tooltip.sm-tip { font-family: var(--body); font-style: italic; font-size: 17px; color: var(--paper); background: var(--ink); border: 0; border-radius: 0; box-shadow: none; padding: 4px 10px; }
+.leaflet-tooltip.sm-tip::before { display: none; }
+.leaflet-control-scale { margin-bottom: 18px !important; margin-right: 60px !important; }
+.leaflet-control-attribution { font-size: 10px; }
 #dim { position: fixed; inset: 0; background: var(--ink); opacity: 0; transition: opacity .7s ease; pointer-events: none; }
 body.immersive #dim { opacity: .55; }
 
@@ -40,8 +51,8 @@ body.immersive #dim { opacity: .55; }
 .readout { position: fixed; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 100px); right: max(24px, env(safe-area-inset-right, 0px)); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; pointer-events: none; }
 body.immersive .readout { color: var(--paper); }
 
-.scale { position: fixed; z-index: 4; right: max(24px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); pointer-events: none; }
-.scale i { display: block; height: 5px; border: 1.5px solid var(--muted); border-top: 0; }
+.scale-unused { position: fixed; z-index: 4; right: max(24px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); pointer-events: none; }
+.scale-unused i { display: block; height: 5px; border: 1.5px solid var(--muted); border-top: 0; }
 
 .progress { position: fixed; z-index: 5; right: max(10px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; }
 .progress button { all: unset; cursor: pointer; width: 36px; height: 36px; display: grid; place-items: center; }
@@ -113,7 +124,7 @@ body { margin: 0; }
 </head>
 <body>
 
-<canvas id="map" aria-hidden="true"></canvas>
+<div id="map" aria-hidden="true"></div>
 <div id="dim"></div>
 
 <header class="site-header fixed">
@@ -133,7 +144,6 @@ body { margin: 0; }
 </header>
 <div class="readout" id="readout" aria-hidden="true">—</div>
 
-<div class="scale" aria-hidden="true"><span id="scaleLabel">—</span><i id="scaleBar" style="width:80px"></i></div>
 
 <nav class="progress" id="progress" aria-label="Story chapters"></nav>
 
@@ -176,8 +186,10 @@ body { margin: 0; }
 </footer>
 
 <script src="site.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
+// Our Story map: stops from map.csv on a Leaflet road map. Scrolling activates each step,
+// and the map flies so the stop lands beside the story card.
 (() => {
   fetch('map.csv', { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
@@ -189,81 +201,108 @@ body { margin: 0; }
     });
 
 function start(rows) {
-  const proj = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
-  const P = (lon, lat) => proj([lon, lat]);
-  const KM_PER_UNIT = 6371 / 1300;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Zoom column: "General" (regional), "Exact" (close-up), or a number for a custom zoom
-  // (screen px per map unit at a 1440px-wide window; 1 unit is about 4.9 km).
-  const ZOOM = { general: 40, exact: 700 };
-  const zoomK = (z) => { z = (z || '').trim(); if (/^\d+(\.\d+)?$/.test(z)) return Number(z); return /^exact/i.test(z) ? ZOOM.exact : ZOOM.general; };
   const yes = (v) => /^(y|yes|true|x|1)$/i.test((v || '').trim());
+
+  // Zoom column: "General" (regional), "Exact" (street level), or a web-map zoom number
+  // (3 = whole country, 9 = region, 13 = town, 16 = streets). Older big numbers (40, 260, 700)
+  // from the previous map are converted.
+  const zoomFor = (z) => {
+    z = (z || '').trim();
+    if (/^\d+(\.\d+)?$/.test(z)) { const n = Number(z); return n > 19 ? Math.round(4 + Math.log2(n)) : n; }
+    return /^exact/i.test(z) ? 16 : 9;
+  };
 
   const PINS = [];
   rows.forEach((r) => {
     const [lat, lon] = (r['Coordinate'] || '').split(',').map((n) => Number(n.trim()));
-    const xy = Number.isFinite(lat) && Number.isFinite(lon) ? P(lon, lat) : null;
-    if (!xy) { console.warn('map.csv: skipped a row with an unreadable Coordinate:', r); return; }
-    PINS.push({ id: 'stop' + PINS.length, row: r, label: r['Location Name'] || '', xy, k: zoomK(r['Zoom']) });
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || !(r['Coordinate'] || '').includes(',')) {
+      console.warn('map.csv: skipped a row with an unreadable Coordinate:', r); return;
+    }
+    PINS.push({ id: 'stop' + PINS.length, row: r, label: r['Location Name'] || '', ll: L.latLng(lat, lon), zoom: zoomFor(r['Zoom']) });
   });
   if (PINS.length) PINS[PINS.length - 1].last = true;
 
-  const VIEWS = { 'us': { xy: [487.5, 305], fit: true } };
-  PINS.forEach((p) => {
-    VIEWS[p.id] = { xy: p.xy, k: p.k, exact: p.k >= 300 };
-    VIEWS[p.id + '-photo'] = { xy: p.xy, k: p.k * 0.45, exact: p.k >= 300 };
+  // ---- Map ----
+  const map = L.map('map', {
+    zoomControl: false, scrollWheelZoom: false, dragging: false, touchZoom: false,
+    doubleClickZoom: false, boxZoom: false, keyboard: false, zoomSnap: 0.25, attributionControl: true
   });
-  // With street-level OpenStreetMap layers loaded, close-ups go about three times closer.
-  function useStreetZoom() {
-    Object.values(VIEWS).forEach((v) => { if (v.exact) v.k *= 3.1; });
-  }
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19, attribution: 'Tiles &copy; Esri, HERE, Garmin, USGS, &copy; OpenStreetMap contributors'
+  }).addTo(map);
+  L.control.scale({ position: 'bottomright', metric: false }).addTo(map);
 
-  // Reference labels; each shows only inside its zoom range.
-  const LABELS = [
-    { t: 'VIRGINIA', ll: [-78.9, 37.5], k: [3, 40], kind: 'state' },
-    { t: 'ARIZONA', ll: [-111.7, 34.5], k: [2.5, 30], kind: 'state' },
-    { t: 'ILLINOIS', ll: [-89.2, 40.0], k: [3, 30], kind: 'state' },
-    { t: 'WILLIAMSBURG', ll: [-76.70, 37.255], k: [30, 2000], kind: 'town' },
-    { t: 'STANARDSVILLE', ll: [-78.4406, 38.2975], k: [60, 2000], kind: 'town' },
-    { t: 'James River', ll: [-76.88, 37.17], k: [30, 2000], kind: 'water' },
-    { t: 'Chesapeake Bay', ll: [-76.15, 37.45], k: [6, 2000], kind: 'water' },
-    { t: 'Lake Michigan', ll: [-87.3, 42.2], k: [6, 200], kind: 'water' },
-    { t: 'Richmond', ll: [-77.436, 37.5407], k: [7, 200], kind: 'city' },
-    { t: 'Charlottesville', ll: [-78.4767, 38.0293], k: [7, 200], kind: 'city' },
-    { t: 'Warrenton', ll: [-77.7953, 38.7135], k: [20, 400], kind: 'city' },
-    { t: 'Washington, D.C.', ll: [-77.0369, 38.9072], k: [5, 200], kind: 'city' },
-    { t: 'Chicago', ll: [-87.6298, 41.8781], k: [6, 200], kind: 'city' },
-    { t: 'Shenandoah National Park', ll: [-78.62, 38.56], k: [9, 90], kind: 'park' },
-    { t: 'Phoenix', ll: [-112.074, 33.4484], k: [3, 200], kind: 'city' }
-  ].map(l => ({ ...l, xy: P(...l.ll) }));
+  const vw = () => map.getSize().x, vh = () => map.getSize().y;
+  const mobile = () => vw() < 760;
+  // Where on screen the active stop should land: right of the card on desktop, upper third on phones.
+  const focus = () => mobile() ? L.point(vw() / 2, vh() * 0.3) : L.point((520 + vw()) / 2, vh() / 2);
+  const centerFor = (ll, z) => {
+    const off = focus().subtract(map.getSize().divideBy(2));
+    return map.unproject(map.project(ll, z).subtract(off), z);
+  };
 
-  // Route: each stop connects from the row above it. A "Route From" of "start" begins a
-  // new line; names separated by ";" draw a line from each of those stops instead.
+  // ---- Route: each stop connects from the row above it. "start" in Route From begins a new
+  // line; names separated by ";" draw a line from each of those stops instead.
   const findPin = (name) => PINS.findIndex((p) => p.label.toLowerCase() === name.trim().toLowerCase());
-  const LINKS = [];
+  const SEGS = [];
   PINS.forEach((p, i) => {
     if (i === 0) return;
     const rf = (p.row['Route From'] || '').trim();
     if (/^(start|none)$/i.test(rf)) return;
     const from = rf ? rf.split(';').map(findPin).filter((j) => j >= 0) : [i - 1];
-    from.forEach((j) => LINKS.push([j, i]));
+    from.forEach((j) => {
+      // Gentle arc, computed in projected space so it looks the same at every zoom.
+      const a = map.project(PINS[j].ll, 0), b = map.project(p.ll, 0);
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+      const bend = len > 2 ? 0.18 : 0.28;
+      const c = L.point((a.x + b.x) / 2 + dy * bend * (dx > 0 ? -1 : 1), (a.y + b.y) / 2 - Math.abs(dx) * bend);
+      const pts = [];
+      for (let s = 0; s <= 60; s++) {
+        const t = s / 60, u = 1 - t;
+        pts.push(map.unproject(L.point(u * u * a.x + 2 * u * t * c.x + t * t * b.x, u * u * a.y + 2 * u * t * c.y + t * t * b.y), 0));
+      }
+      const line = L.polyline([], { color: '#A4532B', weight: 3, opacity: 0.9, dashArray: '8 7', lineCap: 'round', interactive: false }).addTo(map);
+      SEGS.push({ pts, at: i, line });
+    });
   });
-  const SEGS = [];
-  for (const [from, to] of LINKS) {
-    const a = PINS[from].xy, b = PINS[to].xy;
-    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
-    const bend = len > 20 ? 0.22 : 0.3;
-    const c = [(a[0] + b[0]) / 2 + dy * bend * (dx > 0 ? -1 : 1), (a[1] + b[1]) / 2 - Math.abs(dx) * bend];
-    const pts = [];
-    for (let s = 0; s <= 80; s++) {
-      const t = s / 80, u = 1 - t;
-      pts.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]);
+  let progress = 0;
+  function drawRoute() {
+    for (const seg of SEGS) {
+      const f = Math.min(1, Math.max(0, progress - (seg.at - 1)));
+      const n = Math.round(f * (seg.pts.length - 1));
+      seg.line.setLatLngs(f > 0 ? seg.pts.slice(0, n + 1) : []);
     }
-    SEGS.push({ pts, at: to });
   }
 
-  // Build a story step (card) for each stop, plus a full-screen photo step where Big Photo is set.
+  // ---- Pins ----
+  const markers = PINS.map((p) => {
+    const icon = L.divIcon({ className: 'sm-pin-wrap', html: '<span class="sm-pin"></span>', iconSize: [22, 22], iconAnchor: [11, 11] });
+    const m = L.marker(p.ll, { icon, title: p.label, keyboard: false, interactive: false }).addTo(map);
+    m.bindTooltip(p.label, { permanent: true, direction: 'right', offset: [14, 0], className: 'sm-tip' });
+    m.closeTooltip();
+    return m;
+  });
+  function stylePins(active) {
+    markers.forEach((m, i) => {
+      const el = m.getElement() && m.getElement().querySelector('.sm-pin');
+      if (el) {
+        el.classList.toggle('active', i === active);
+        el.classList.toggle('past', i < active);
+        el.classList.toggle('last', !!PINS[i].last);
+      }
+      if (i === active) { m.openTooltip(); m.setZIndexOffset(1000); } else { m.closeTooltip(); m.setZIndexOffset(0); }
+    });
+  }
+
+  // ---- Readout: coordinates of the focus point ----
+  const readout = document.getElementById('readout');
+  map.on('move', () => {
+    const c = map.containerPointToLatLng(focus());
+    readout.textContent = `${Math.abs(c.lat).toFixed(4)}° ${c.lat >= 0 ? 'N' : 'S'}   ${Math.abs(c.lng).toFixed(4)}° ${c.lng <= 0 ? 'W' : 'E'}`;
+  });
+
+  // ---- Story steps (cards) built from the CSV ----
   const main = document.getElementById('top');
   const tpl = document.getElementById('stopTpl');
   PINS.forEach((p, i) => {
@@ -295,216 +334,42 @@ function start(rows) {
     }
   });
 
-  const canvas = document.getElementById('map');
-  const ctx = canvas.getContext('2d');
-  const readout = document.getElementById('readout');
-  const scaleLabel = document.getElementById('scaleLabel');
-  const scaleBar = document.getElementById('scaleBar');
-  let vw = innerWidth, vh = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
-  let paths = null;
-  let view = null;          // [ux, uy, w]: map point at the focus, and map units across the window
-  let progress = 0;         // route drawn, in stops (0 = first stop only)
-  let activePin = -1;
+  // ---- Views and flights ----
+  function viewFor(step) {
+    const v = step.dataset.view;
+    if (v === 'us') {
+      const b = L.latLngBounds(PINS.map((p) => p.ll));
+      const pad = mobile() ? { tl: [24, 90], br: [24, vh() * 0.5] } : { tl: [560, 110], br: [70, 60] };
+      const z = Math.min(map.getBoundsZoom(b, false, L.point(pad.tl).add(pad.br)), 6);
+      return { ll: b.getCenter(), zoom: z, fit: true };
+    }
+    const p = PINS[Number(step.dataset.pin)];
+    return { ll: p.ll, zoom: v.endsWith('-photo') ? Math.max(3, p.zoom - 2) : p.zoom };
+  }
   let anim = 0;
-
-  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const C = {};
-  const mobile = () => vw < 760;
-  const focus = () => mobile() ? [vw / 2, vh * 0.3] : [(520 + vw) / 2, vh / 2];
-
-  function targetFor(name) {
-    const v = VIEWS[name];
-    let k;
-    if (v.fit) {
-      k = mobile() ? Math.min((vw - 24) / 975, (vh * 0.5) / 610) : Math.min((vw - 600) / 975, (vh - 140) / 610);
-      k = Math.max(k, 0.3);
-    } else {
-      k = v.k * Math.min(vw, vh * 1.6) / 1440;
-    }
-    return [v.xy[0], v.xy[1], vw / k];
-  }
-
-  function resize() {
-    vw = innerWidth; vh = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
-    if (currentStep >= 0) view = targetFor(steps[currentStep].dataset.view);
-    draw();
-  }
-
-  const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
-  const rangeAlpha = (k, [lo, hi]) => smooth(lo * 0.8, lo * 1.15, k) * (1 - smooth(hi * 0.85, hi * 1.2, k));
-
-  function draw() {
-    if (!view) return;
-    const [ux, uy, w] = view;
-    const k = vw / w;
-    const [fx, fy] = focus();
-    const ox = fx - ux * k, oy = fy - uy * k;
-    const S = (xy) => [ox + xy[0] * k, oy + xy[1] * k];
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = C.water; ctx.fillRect(0, 0, vw, vh);
-    if (!paths) return;
-
-    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.fillStyle = C.land; ctx.fill(paths.nation);
-    ctx.fillStyle = C.landHi; ctx.fill(paths.va);
-    const ca = smooth(5, 14, k);
-    if (ca > 0) {
-      ctx.globalAlpha = ca; ctx.strokeStyle = '#B9C4C6'; ctx.lineWidth = 0.8 / k;
-      ctx.setLineDash([4 / k, 3 / k]); ctx.stroke(paths.counties); ctx.setLineDash([]);
-      ctx.globalAlpha = 1;
-    }
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.4 / k; ctx.stroke(paths.states);
-    ctx.globalAlpha = 1 - smooth(150, 400, k);
-    ctx.strokeStyle = '#9FB2BC'; ctx.lineWidth = 0.9 / k; ctx.stroke(paths.nation);
-    ctx.globalAlpha = 1;
-
-    // OpenStreetMap close-up layers, faded in as the map zooms past regional scale.
-    const da = paths.detail ? smooth(120, 320, k) : 0;
-    if (da > 0) {
-      const D = paths.detail, px = (n) => n / k;
-      ctx.globalAlpha = da;
-      ctx.fillStyle = '#DCE3D6'; ctx.fill(D.green);
-      ctx.fillStyle = '#D5DECF'; ctx.fill(D.park);
-      ctx.fillStyle = C.water; ctx.fill(D.water);
-      ctx.strokeStyle = C.water; ctx.lineWidth = px(5); ctx.stroke(D.river);
-      ctx.lineWidth = px(1.6); ctx.stroke(D.waterway);
-      ctx.strokeStyle = '#B9A07E'; ctx.lineWidth = px(1); ctx.stroke(D.coast);
-      ctx.fillStyle = '#D9DCD8'; ctx.fill(D.building);
-      ctx.strokeStyle = '#BCC3C4'; ctx.lineWidth = px(0.6); ctx.stroke(D.building);
-      ctx.strokeStyle = '#9AA7AE'; ctx.lineWidth = px(0.9); ctx.setLineDash([px(3), px(3)]); ctx.stroke(D.path); ctx.setLineDash([]);
-      ctx.strokeStyle = '#BFC8CB'; ctx.lineWidth = px(6.5); ctx.stroke(D.major);
-      ctx.lineWidth = px(4.6); ctx.stroke(D.mid);
-      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = px(2.2); ctx.stroke(D.minor);
-      ctx.lineWidth = px(3.2); ctx.stroke(D.mid);
-      ctx.strokeStyle = '#FBF8F1'; ctx.lineWidth = px(5); ctx.stroke(D.major);
-      ctx.fillStyle = C.burgundy; ctx.fill(D.highlight);
-      ctx.globalAlpha = 1;
-    }
-
-    // Route, drawn up to `progress`.
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.strokeStyle = C.burgundy; ctx.lineWidth = 2; ctx.setLineDash([7, 6]); ctx.globalAlpha = 0.85;
-    ctx.beginPath();
-    for (const seg of SEGS) {
-      const f = Math.min(1, Math.max(0, progress - (seg.at - 1)));
-      if (f <= 0) continue;
-      const pts = seg.pts, n = Math.max(1, Math.round(f * (pts.length - 1)));
-      for (let j = 0; j <= n; j++) {
-        const [x, y] = S(pts[j]);
-        j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      }
-    }
-    ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-
-    // Road names and peaks from OpenStreetMap, only when zoomed in close.
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const ra = paths && paths.roads ? smooth(500, 900, k) : 0;
-    if (ra > 0) {
-      ctx.globalAlpha = ra; ctx.font = `14px ${C.body}`; ctx.lineJoin = 'round';
-      for (const r of paths.roads) {
-        const [x, y] = S(r.xy);
-        if (x < -100 || x > vw + 100 || y < -40 || y > vh + 40) continue;
-        ctx.save(); ctx.translate(x, y); ctx.rotate(r.a);
-        ctx.strokeStyle = 'rgba(244,242,237,0.9)'; ctx.lineWidth = 4; ctx.strokeText(r.t, 0, 0);
-        ctx.fillStyle = '#5B6873'; ctx.fillText(r.t, 0, 0);
-        ctx.restore();
-      }
-    }
-    const pa = paths && paths.peaks ? smooth(150, 300, k) : 0;
-    if (pa > 0) {
-      ctx.globalAlpha = pa; ctx.font = `italic 15px ${C.body}`;
-      for (const p of paths.peaks) {
-        const [x, y] = S(p.xy);
-        if (x < -100 || x > vw + 100 || y < -40 || y > vh + 40) continue;
-        ctx.fillStyle = C.pine; ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x + 5, y + 4); ctx.lineTo(x - 5, y + 4); ctx.closePath(); ctx.fill();
-        ctx.fillText(p.t, x, y + 16);
-      }
-    }
-    ctx.globalAlpha = 1;
-
-    // Reference labels.
-    for (const l of LABELS) {
-      const a = rangeAlpha(k, l.k);
-      if (a <= 0.01) continue;
-      const [x, y] = S(l.xy);
-      if (x < -200 || x > vw + 200 || y < -50 || y > vh + 50) continue;
-      ctx.globalAlpha = a;
-      if (l.kind === 'state') { ctx.font = `500 13px ${C.body}`; ctx.fillStyle = '#6F7F8C'; spaced(l.t, x, y, 4); }
-      else if (l.kind === 'town') { ctx.font = `500 14px ${C.body}`; ctx.fillStyle = '#4E5E6B'; spaced(l.t, x, y, 3.5); }
-      else if (l.kind === 'water') { ctx.font = `italic 19px ${C.body}`; ctx.fillStyle = '#4F6F86'; ctx.fillText(l.t, x, y); }
-      else if (l.kind === 'park') { ctx.font = `italic 16px ${C.body}`; ctx.fillStyle = C.pine; ctx.fillText(l.t, x, y); }
-      else {
-        ctx.fillStyle = '#5B6873'; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
-        ctx.font = `16px ${C.body}`; ctx.textAlign = 'left'; ctx.fillText(l.t, x + 7, y); ctx.textAlign = 'center';
-      }
-    }
-    ctx.globalAlpha = 1;
-
-    // Pins.
-    PINS.forEach((p, i) => {
-      const [x, y] = S(p.xy);
-      const isActive = i === activePin, past = i < activePin;
-      const wed = !!p.last;
-      if (isActive) {
-        ctx.fillStyle = 'rgba(164,83,43,0.16)'; ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
-      }
-      const r = isActive ? 8 : 5;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = (isActive || past || wed) ? (wed ? C.burgundy : C.rust) : C.paper;
-      ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = (isActive || past) ? C.paper : C.rust; ctx.stroke();
-      if (isActive) {
-        ctx.font = `italic 18px ${C.body}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        const tw = ctx.measureText(p.label).width;
-        const bx = x + 18, by = y - 15;
-        ctx.fillStyle = C.ink; ctx.fillRect(bx, by, tw + 20, 30);
-        ctx.fillStyle = C.paper; ctx.fillText(p.label, bx + 10, y);
-      }
-    });
-
-    // Live readout and scale bar.
-    const c = proj.invert([ux, uy]);
-    if (c) readout.textContent = `${Math.abs(c[1]).toFixed(4)}° ${c[1] >= 0 ? 'N' : 'S'}   ${Math.abs(c[0]).toFixed(4)}° ${c[0] <= 0 ? 'W' : 'E'}`;
-    const miPerPx = KM_PER_UNIT / k * 0.621371;
-    const target = miPerPx * 110;
-    const pow = Math.pow(10, Math.floor(Math.log10(target)));
-    const nice = [1, 2, 5, 10].map(m => m * pow).filter(v => v <= target).pop() || pow;
-    scaleBar.style.width = Math.round(nice / miPerPx) + 'px';
-    scaleLabel.textContent = (nice >= 1 ? nice.toLocaleString() : nice) + ' mi';
-  }
-
-  function spaced(text, x, y, sp) {
-    const chars = [...text];
-    const widths = chars.map(ch => ctx.measureText(ch).width);
-    const total = widths.reduce((a, b) => a + b, 0) + sp * (chars.length - 1);
-    let cx = x - total / 2;
-    ctx.textAlign = 'left';
-    chars.forEach((ch, i) => { ctx.fillText(ch, cx, y); cx += widths[i] + sp; });
-    ctx.textAlign = 'center';
-  }
-
-  function flyTo(name, pin) {
-    const to = targetFor(name);
-    const from = view || to;
+  function flyTo(step, pin) {
+    const v = viewFor(step);
+    const target = v.fit ? v.ll : centerFor(v.ll, v.zoom);
+    const from = map.getCenter();
+    const km = from.distanceTo(target) / 1000;
+    const dur = reduce ? 0 : Math.min(3, Math.max(1.1, 0.9 + Math.abs(map.getZoom() - v.zoom) * 0.12 + km / 2500));
+    if (dur) map.flyTo(target, v.zoom, { duration: dur, easeLinearity: 0.2 }); else map.setView(target, v.zoom, { animate: false });
+    // Draw the route along with the flight.
     const p0 = progress, p1 = Math.max(0, pin);
     cancelAnimationFrame(anim);
-    const interp = d3.interpolateZoom(from, to);
-    const dur = reduce ? 0 : Math.max(1000, Math.min(2600, interp.duration * 0.8));
     const t0 = performance.now();
     const tick = (now) => {
-      const t = dur ? Math.min(1, (now - t0) / dur) : 1;
-      const e = d3.easeCubicInOut(t);
-      view = interp(e);
+      const t = dur ? Math.min(1, (now - t0) / (dur * 1000)) : 1;
+      const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       progress = p0 + (p1 - p0) * e;
-      draw();
+      drawRoute();
       if (t < 1) anim = requestAnimationFrame(tick);
     };
     anim = requestAnimationFrame(tick);
+    stylePins(pin);
   }
 
-  // Steps and progress dots.
+  // ---- Steps and progress dots ----
   const steps = [...document.querySelectorAll('.step')];
   const nav = document.getElementById('progress');
   const dots = steps.map((s, i) => {
@@ -517,11 +382,11 @@ function start(rows) {
     return b;
   });
   let currentStep = -1;
-  function activate(i) {
-    if (i === currentStep) return;
+  function activate(i, force) {
+    if (i === currentStep && !force) return;
     currentStep = i;
     const s = steps[i];
-    activePin = Number(s.dataset.pin);
+    const pin = Number(s.dataset.pin);
     const immersive = s.dataset.immersive === '1';
     if (immersive) {
       const si = document.getElementById('stageImg');
@@ -531,11 +396,10 @@ function start(rows) {
     }
     document.body.classList.toggle('immersive', immersive);
     dots.forEach((d, j) => j === i ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'));
-    flyTo(s.dataset.view, activePin);
+    flyTo(s, pin);
   }
   // A step becomes active as its card enters from below (section top passes 85% of the
-  // window), so the map is already flying while the card rises and has landed by the
-  // time the card pins at center.
+  // window), so the map is already flying while the card rises.
   let ticking = false;
   function pickStep() {
     ticking = false;
@@ -545,32 +409,14 @@ function start(rows) {
     activate(idx);
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(pickStep); } }, { passive: true });
+  let rz = 0;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { map.invalidateSize(); const v = viewFor(steps[currentStep]); map.setView(v.fit ? v.ll : centerFor(v.ll, v.zoom), v.zoom, { animate: false }); }, 150); });
 
-  function readColors() {
-    C.water = css('--water'); C.land = css('--land'); C.landHi = css('--land-hi');
-    C.ink = css('--ink'); C.paper = css('--paper'); C.rust = css('--rust');
-    C.burgundy = css('--burgundy'); C.pine = css('--pine'); C.body = css('--body');
-  }
-
-  readColors();
-  addEventListener('resize', resize);
-  resize();
-  activate(0);
-  view = targetFor('us');
-  draw();
-
-  fetch('storymap-data.json').then(r => r.json()).then(d => {
-    paths = { nation: new Path2D(d.nation), states: new Path2D(d.states), va: new Path2D(d.va), counties: new Path2D(d.counties) };
-    if (d.detail) {
-      paths.detail = Object.fromEntries(Object.entries(d.detail).map(([key, s]) => [key, new Path2D(s)]));
-      paths.roads = (d.roads || []).filter(r => !/^(Interstate|I-)/.test(r.t));
-      paths.peaks = d.peaks || [];
-      useStreetZoom();
-      if (currentStep >= 0) { const s = steps[currentStep]; currentStep = -1; activate(steps.indexOf(s)); }
-    }
-    draw();
-  }).catch(() => { readout.textContent = 'Map data did not load. Reload the page to try again.'; });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  // First view without animation.
+  const v0 = viewFor(steps[0]);
+  map.setView(v0.ll, v0.zoom, { animate: false });
+  activate(0, true);
+  pickStep();
 }
 })();
 </script>
