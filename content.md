@@ -52,7 +52,7 @@ Small: RSVP coming soon
 
 ## home.schedule
 Eyebrow: The Weekend
-Heading: Schedule
+Heading: Details & Schedule
 
 <!--
 Each "###" is one event; its heading is the day.
