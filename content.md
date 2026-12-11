@@ -118,8 +118,9 @@ Role: Bridesmaid
 ## party.jack
 Heading: Groomsmen
 
-### [Name]
+### Sam Gabriel
 Role: Best Man
+Photo: photos/party/groomsmenSam.jpg
 
 [How you know them, in a sentence or two.]
 
@@ -290,50 +291,41 @@ One "###" per place; the heading is its name. Fields (all optional):
 Then a short description underneath.
 -->
 
-### [Old Rag Mountain]
+### Old Rag Mountain
 Category: Hiking
 Distance: ~50 min drive from the venue
 Link: https://www.alltrails.com/trail/us/virginia/old-rag-mountain-loop-trail
 
-[A short description: how long the hike is, how hard, and what you see from the top.]
+Virginia's most famous hike, and worth the hype. The loop is about 9.5 miles with roughly 2,600 feet of climbing, including a long rock scramble near the top where you'll use your hands to squeeze over and between boulders. Plan on most of the day. The reward is a 360° view of the Blue Ridge from the summit. Heads up: you'll need a $2 day-use ticket from recreation.gov, bought in advance, plus a Shenandoah park pass. Dogs aren't allowed.
 
-### [Little Mountain Falls Loop]
+
+### Little Mountain Falls Loop
 Category: Hiking
 Distance: ~30 min drive from the venue
 Link: https://www.alltrails.com/trail/us/virginia/little-mountain-falls-trail-loop
 
 [A short description.]
 
-### [Trail name]
+### Lower Shamokin Falls
 Category: Hiking
-Distance: [__] min drive from the venue
+Distance: ~1 hour 15 minute drive from the venue
+Link: https://www.alltrails.com/explore/trail/us/virginia/lower-shamokin-falls
 
-[A short description.]
+An out-and-back hike that follows a mountain stream past one small waterfall after another. Beautiful in the fall with the changing colors, and worth the climb up to reach the falls up at the top.
 
 ### Devils Backbone Basecamp
 Category: Brewery
 Distance: ~1 hour 15 minute drive from the venue
 Link: https://www.dbbrewingcompany.com/location/basecamp-brewpub-meadows
 
-[A short description: what to order, and why you love it.]
-
-### Bold Rock Nellysford
-Category: Cidery & orchard
-Distance: ~50 min drive from the venue
-Link: https://nellysford.boldrock.com/
-Photos: photos/todo/IMG_1204.jpg
-
-[A short description: cider on the mountain, and apple picking in the fall.]
+Devils Backbone is one of Virginia's best-known breweries, and Basecamp is the best place to experience it. Sitting in a meadow at the foot of the Blue Ridge Mountains, be sure to grab yourself a Vienna Lager and settle in by a fire pit, play some cornhole or catch the live music. If beer isn't your thing, there are cocktails and plenty of other food and drinks.
 
 ### Carter Mountain Orchard
 Category: Apple Picking
 Distance: ~50 min drive from the venue
 Link: https://chilesfamilyorchards.com/carter-mountain-orchard/
 
-
-[A short description: cider on the mountain, and apple picking in the fall.]
-
-
+Charlottesville's quintessential apple orchard atop Carter Mountain with an incredible view over town. Apple picking runs through the fall, and nobody should leave without a box of warm apple cider donuts. There's a Bold Rock taproom and a wine shop at the top, so stay for a drink. On fall weekends you'll need to buy an entry ticket ahead of time.
 
 # ───────────── FOOTER (every page) ─────────────
 
