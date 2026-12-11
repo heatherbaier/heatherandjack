@@ -243,7 +243,7 @@
       if ((m = line.match(/^###\s+(.+)$/))) { item = { heading: m[1].trim(), fields: {}, lines: [] }; cur.items.push(item); continue; }
       if (/^#(\s|$)/.test(line)) continue;
       const t = item || cur;
-      if (!t.lines.some((l) => l.trim()) && (m = line.match(/^([A-Za-z][A-Za-z0-9 ’'&-]{0,30}):\s+(.*)$/))) { t.fields[m[1].trim()] = m[2].trim(); continue; }
+      if (!t.lines.some((l) => l.trim()) && (m = line.match(/^([A-Za-z][A-Za-z0-9 ’'&-]{0,30}):(?:\s+(.*))?$/))) { t.fields[m[1].trim()] = (m[2] || '').trim(); continue; }
       t.lines.push(line);
     }
     const finish = (t) => { t.body = t.lines.join('\n').trim(); t.html = t.body ? markdown(t.body) : ''; };

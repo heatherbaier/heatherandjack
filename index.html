@@ -32,6 +32,7 @@
 .photos .photo { aspect-ratio: 4 / 5; }
 .photos .photo:nth-child(2) { background: #CBD5D8; }
 
+section[data-photo-group] { padding-bottom: 96px; }
 .weekend { background: var(--night); color: var(--paper); }
 .weekend .wrap { padding-block: 88px; display: flex; flex-direction: column; gap: 40px; }
 .weekend-head { display: flex; flex-direction: column; gap: 12px; text-align: center; }
@@ -127,7 +128,7 @@
       <template>
         <div class="wk-cell">
           <span class="d" data-i="@heading"></span>
-          <span class="e" data-i="Big"></span>
+          <span class="e" data-i-if="Big" data-i="Big"></span>
           <span class="w" data-i-if="Link"><a data-i-href="Link" data-i="Small"></a></span>
           <span class="w" data-i-unless="Link" data-i="Small"></span>
         </div>
