@@ -31,15 +31,19 @@ Date: Saturday, October 30, 2027
 Venue: Lydia Mountain Pavilion · Stanardsville, Virginia
 
 ## home.welcome
-Heading: We’re getting married in the Blue Ridge this fall, and we’d love for you to be there.
+Heading: We’re getting married next Fall, and we’d love to see you there!
 Signature: Heather & Jack
 
 [A few sentences in your own voice: why this place, what the weekend will feel like, and that you can’t wait to see everyone. This is the paragraph guests actually read, so it should sound like the two of you.]
 
+## home.photos
+Credit: Photos by Tori Parker Photography
+Link:
+
 ## home.details
 ### When
 Big: October 30, 2027
-Small: Ceremony at [time]
+Small: Ceremony
 
 ### Where
 Big: Lydia Mountain Pavilion
@@ -47,15 +51,12 @@ Small: Stanardsville, Virginia · Travel & stay
 Link: stay.html
 
 ### Kindly reply
-Big: By [date]
-Small: RSVP coming soon
-
-## home.vista
-Caption: The Blue Ridge, photographed by us
+Big:  
+Small: RSVP coming next summer!
 
 ## home.schedule
 Eyebrow: The Weekend
-Heading: Schedule
+Heading: Details & Schedule
 
 <!--
 Each "###" is one event; its heading is the day.
@@ -100,17 +101,17 @@ Lede: The people standing up with us, and how we know them.
 ## party.heather
 Heading: Bridesmaids
 
-### [Name]
+### Colleen Feagan
 Role: Maid of Honor
 
 [How you know them, in a sentence or two.]
 
-### [Name]
+### Andrea Zourou
 Role: Bridesmaid
 
 [How you know them.]
 
-### [Name]
+### Noah Donald
 Role: Bridesmaid
 
 [How you know them.]
@@ -136,19 +137,19 @@ Role: Groomsman
 
 ## party.officiant
 Eyebrow: Officiant
-Name: [Name]
+Name: TBD
 
 [A sentence on who they are and why you asked them to marry you.]
 
 ## party.family
-### Heather’s parents
+### Heather’s parents, Jeannie & Patrick
 [Names]
 
-### Jack’s parents
+### Jack’s parents, Kathleen & Dave
 [Names]
 
 ### Ring bearer
-[Dog’s name], our dog
+Milo
 
 
 ## party.vendors
@@ -165,19 +166,23 @@ One "###" per vendor; the heading is the business name.
 
 [A line of thanks to everyone who helped make the weekend happen.]
 
-### [Business name]
+### Heart & Soul Weddings
 Role: Wedding Planner
+Link: https://www.heartandsoulweddings.com/
 
-### [Business name]
+### Tori Parker Photography
 Role: Photographer
+Link: https://www.toriparkerphoto.com/
 
-### [Business name]
+### Timber Pizza Co.
 Role: Welcome Party Catering
+Link: https://www.timberpizza.com/
 
-### [Business name]
+### Hank's Grille & Catering
 Role: Reception Catering
+Link: https://www.hanksgrilleandcatering.com/
 
-### [Business name]
+### Nate Krause
 Role: Ceremony & Cocktail Hour Music
 
 
@@ -186,7 +191,12 @@ Role: Ceremony & Cocktail Hour Music
 ## stay.intro
 Eyebrow: Stanardsville, Virginia
 Title: Travel & Stay
-Lede: How to get to Greene County, where to stay, and what to do while you’re here.
+Lede: The venue, how to get here, and where to stay.
+
+## stay.parts
+Venue: Venue
+Travel: Travel
+Stay: Stay
 
 ## stay.venue
 Eyebrow: The venue
@@ -205,29 +215,33 @@ The wedding weekend events and the cabins our wedding party is staying in. Tap a
 ## stay.airports
 Eyebrow: Flying in
 Heading: Airports
-Note: Straight-line distances measured from the pavilion.
 
-Charlottesville is closest. The Washington and Richmond airports have more flights and are an easy rental-car drive.
+Charlottesville is closest airport, but is quite small, so flights are limited! The D.C. and Richmond airports have more flights and are an easy rental-car drive.
 
 ### Charlottesville Albemarle
 Code: CHO
+Coordinate: 38.1386, -78.4529
 Distance: 14 mi
 Drive: [__] min
+Note: A small airport, but United flies direct between Charlottesville and Chicago.
 
 ### Washington Dulles International
 Code: IAD
-Distance: 70 mi
-Drive: [__] hr
+Coordinate: 38.9531, -77.4565
+Distance: 91 mi
+Drive: ~1 hour 45 minutes
 
 ### Richmond International
 Code: RIC
-Distance: 86 mi
-Drive: [__] hr
+Coordinate: 37.5052, -77.3197
+Distance: 98 mi
+Drive: ~1 hour 45 minutes
 
 ### Ronald Reagan Washington National
 Code: DCA
-Distance: 86 mi
-Drive: [__] hr
+Coordinate: 38.8512, -77.0402
+Distance: 110 mi
+Drive: ~2 hours
 
 ## stay.lodging
 Eyebrow: Where to stay
