@@ -209,9 +209,8 @@ The wedding weekend events and the cabins our wedding party is staying in. Tap a
 ## stay.airports
 Eyebrow: Flying in
 Heading: Airports
-Note: Straight-line distances measured from the pavilion.
 
-Charlottesville is closest. The Washington and Richmond airports have more flights and are an easy rental-car drive.
+Charlottesville is closest airport, but is quite small, so flights are limited! The D.C. and Richmond airports have more flights and are an easy rental-car drive.
 
 ### Charlottesville Albemarle
 Code: CHO
@@ -220,30 +219,23 @@ Distance: 14 mi
 Drive: [__] min
 Note: A small airport, but United flies direct between Charlottesville and Chicago.
 
-### Lynchburg Regional
-Code: LYH
-Coordinate: 37.3267, -79.2011
-Distance: 80 mi
-Drive: [__] hr
-Note: Also small, and also has direct United flights to and from Chicago.
-
 ### Washington Dulles International
 Code: IAD
 Coordinate: 38.9531, -77.4565
-Distance: 70 mi
-Drive: [__] hr
+Distance: 91 mi
+Drive: ~1 hour 45 minutes
 
 ### Richmond International
 Code: RIC
 Coordinate: 37.5052, -77.3197
-Distance: 86 mi
-Drive: [__] hr
+Distance: 98 mi
+Drive: ~1 hour 45 minutes
 
 ### Ronald Reagan Washington National
 Code: DCA
 Coordinate: 38.8512, -77.0402
-Distance: 86 mi
-Drive: [__] hr
+Distance: 110 mi
+Drive: ~2 hours
 
 ## stay.lodging
 Eyebrow: Where to stay
