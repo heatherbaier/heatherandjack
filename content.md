@@ -47,6 +47,7 @@ Small: Stanardsville, Virginia · Travel & stay
 Link: stay.html
 
 ### Kindly reply
+Big:  
 Small: RSVP coming next summer!
 
 ## home.schedule
