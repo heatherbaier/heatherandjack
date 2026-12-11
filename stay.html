@@ -15,7 +15,7 @@ body { margin: 0; }
 .venue .text { display: flex; flex-direction: column; gap: 18px; }
 .venue .text p { color: var(--ink-soft); }
 .area-map { height: 440px; border: 1px solid var(--line); background: var(--water); z-index: 0; }
-.part-title { font-size: clamp(46px, 6vw, 72px); line-height: 1; padding-bottom: 20px; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
+.part-title { font-size: clamp(36px, 4.4vw, 52px); line-height: 1; padding-bottom: 16px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
 .sub-h { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.08; }
 .subsection { margin-top: 88px; padding-top: 48px; border-top: 1px solid var(--line); }
 .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; }
@@ -40,6 +40,8 @@ body { margin: 0; }
 .table td.num { font-family: var(--mono); font-size: 15px; white-space: nowrap; }
 .table .code { font-family: var(--mono); font-size: 13px; color: var(--rust); letter-spacing: .08em; }
 .tablebox { overflow-x: auto; }
+.table tr:has(+ tr.airport-note) td { border-bottom: 0; padding-bottom: 4px; }
+.table tr.airport-note td { padding-top: 0; font-size: 16px; font-style: italic; color: var(--ink-soft); }
 
 .hotels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .hotel { background: var(--card); border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
@@ -167,7 +169,7 @@ body { margin: 0; }
       <table class="table">
         <thead><tr><th scope="col">Airport</th><th scope="col">Code</th><th scope="col">Straight-line</th><th scope="col">Drive</th></tr></thead>
         <tbody data-c-each="stay.airports">
-          <template><tr><td data-i="@heading"></td><td class="code" data-i="Code"></td><td class="num" data-i="Distance"></td><td class="num" data-i="Drive"></td></tr></template>
+          <template><tr><td data-i="@heading"></td><td class="code" data-i="Code"></td><td class="num" data-i="Distance"></td><td class="num" data-i="Drive"></td></tr><tr class="airport-note" data-i-if="Note"><td colspan="4" data-i="Note"></td></tr></template>
         </tbody>
       </table>
     </div>
@@ -284,6 +286,7 @@ body { margin: 0; }
       const name = document.createElement('strong'); name.textContent = it.heading; pop.appendChild(name);
       const drive = f.Drive && !/\[/.test(f.Drive) ? ` · about ${f.Drive} drive` : '';
       const line = document.createElement('div'); line.textContent = `${dist} straight-line${drive}`; pop.appendChild(line);
+      if (f.Note) { const n = document.createElement('div'); n.textContent = f.Note; n.style.fontStyle = 'italic'; pop.appendChild(n); }
       L.marker(ll, { icon, title: it.heading, alt: it.heading }).addTo(map)
         .bindTooltip(tip, { permanent: true, direction: lat < VENUE[0] ? 'bottom' : 'top', offset: [0, lat < VENUE[0] ? 14 : -14], className: 'air-tip' })
         .bindPopup(pop);

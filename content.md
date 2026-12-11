@@ -218,6 +218,7 @@ Code: CHO
 Coordinate: 38.1386, -78.4529
 Distance: 14 mi
 Drive: [__] min
+Note: A small airport, but United flies direct between Charlottesville and Chicago.
 
 ### Washington Dulles International
 Code: IAD
