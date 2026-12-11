@@ -223,8 +223,8 @@ Charlottesville is closest airport, but is quite small, so flights are limited! 
 ### Charlottesville Albemarle
 Code: CHO
 Coordinate: 38.1386, -78.4529
-Distance: 14 mi
-Drive: [__] min
+Distance: 20 mi
+Drive: 30 minutes
 Note: A small airport, but United flies direct between Charlottesville and Chicago.
 
 ### Washington Dulles International
@@ -313,6 +313,7 @@ Distance: ~50 min drive from the venue
 Link: https://www.alltrails.com/trail/us/virginia/old-rag-mountain-loop-trail
 
 Virginia's most famous hike, and worth the hype. The loop is about 9.5 miles with roughly 2,600 feet of climbing, including a long rock scramble near the top where you'll use your hands to squeeze over and between boulders. Plan on most of the day. The reward is a 360° view of the Blue Ridge from the summit. Heads up: you'll need a $2 day-use ticket from recreation.gov, bought in advance, plus a Shenandoah park pass. Dogs aren't allowed.
+Photos: photos/todo/oldrag.jpg
 
 
 ### Little Mountain Falls Loop
@@ -333,6 +334,8 @@ An out-and-back hike that follows a mountain stream past one small waterfall aft
 Category: Brewery
 Distance: ~1 hour 15 minute drive from the venue
 Link: https://www.dbbrewingcompany.com/location/basecamp-brewpub-meadows
+Photos: photos/todo/devils_backbone.jpg
+
 
 Devils Backbone is one of Virginia's best-known breweries, and Basecamp is the best place to experience it. Sitting in a meadow at the foot of the Blue Ridge Mountains, be sure to grab yourself a Vienna Lager and settle in by a fire pit, play some cornhole or catch the live music. If beer isn't your thing, there are cocktails and plenty of other food and drinks.
 
@@ -340,6 +343,8 @@ Devils Backbone is one of Virginia's best-known breweries, and Basecamp is the b
 Category: Apple Picking
 Distance: ~50 min drive from the venue
 Link: https://chilesfamilyorchards.com/carter-mountain-orchard/
+Photos: photos/todo/carter_mtn.jpg
+
 
 Charlottesville's quintessential apple orchard atop Carter Mountain with an incredible view over town. Apple picking runs through the fall, and nobody should leave without a box of warm apple cider donuts. There's a Bold Rock taproom and a wine shop at the top, so stay for a drink. On fall weekends you'll need to buy an entry ticket ahead of time.
 
