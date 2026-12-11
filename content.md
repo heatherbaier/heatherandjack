@@ -39,7 +39,7 @@ Signature: Heather & Jack
 ## home.details
 ### When
 Big: October 30, 2027
-Small: Ceremony at [time]
+Small: Ceremony
 
 ### Where
 Big: Lydia Mountain Pavilion
@@ -47,8 +47,7 @@ Small: Stanardsville, Virginia · Travel & stay
 Link: stay.html
 
 ### Kindly reply
-Big: By [date]
-Small: RSVP coming soon
+Small: RSVP coming next summer!
 
 ## home.schedule
 Eyebrow: The Weekend
