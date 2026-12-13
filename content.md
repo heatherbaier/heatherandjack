@@ -306,9 +306,9 @@ Then a short description underneath.
 Category: Hiking
 Distance: ~50 min drive from the venue
 Link: https://www.alltrails.com/trail/us/virginia/old-rag-mountain-loop-trail
+Photos: photos/todo/oldrag.jpg
 
 Virginia's most famous hike, and worth the hype. The loop is about 9.5 miles with roughly 2,600 feet of climbing, including a long rock scramble near the top where you'll use your hands to squeeze over and between boulders. Plan on most of the day. The reward is a 360° view of the Blue Ridge from the summit. Heads up: you'll need a $2 day-use ticket from recreation.gov, bought in advance, plus a Shenandoah park pass. Dogs aren't allowed.
-Photos: photos/todo/oldrag.jpg
 
 
 ### Little Mountain Falls Loop
